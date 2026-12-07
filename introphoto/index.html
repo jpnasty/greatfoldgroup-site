@@ -5,12 +5,12 @@
 <title>Intro Offer: Photo Shoot + Social Media Audit for $395 | Great Fold Group</title>
 <meta name="description" content="A professional photo shoot at your business plus a social media audit, for a $395 intro price. For bars, restaurants, salons, and shops around Los Angeles.">
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://greatfoldgroup.com/intro/">
+<link rel="canonical" href="https://greatfoldgroup.com/introphoto/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Great Fold Group">
 <meta property="og:title" content="Intro Offer: Photo Shoot + Social Media Audit for $395 | Great Fold Group">
 <meta property="og:description" content="A professional photo shoot at your business plus a social media audit, for a $395 intro price. For bars, restaurants, salons, and shops around Los Angeles.">
-<meta property="og:url" content="https://greatfoldgroup.com/intro/">
+<meta property="og:url" content="https://greatfoldgroup.com/introphoto/">
 <meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1018,14 +1018,14 @@ body.pf-lock .mcta { display: none; }
           <span class="eyebrow">Intro offer for local businesses</span>
           <h1>Look as good online as you do in person.</h1>
           <p class="lede">We come to your bar, restaurant, salon, or shop, shoot the photos your feed is missing, and show you what to fix on your social pages. One visit, one intro price.</p>
-          <div class="io-hero-cta"><a class="btn btn-primary" href="#claim" data-io-cta="hero">Claim this offer</a><a class="btn btn-outline-light" href="tel:+14242535313" data-io-cta="call">Call</a></div>
+          <div class="io-hero-cta"><a class="btn btn-primary" href="#claim" data-io-cta="claim_hero">Claim this offer</a><a class="btn btn-outline-light" href="tel:+14242535313" data-io-cta="hero">Call</a></div>
         </div>
         <div class="io-price" aria-label="Offer price">
           <p class="io-price-name">Intro Shoot + Social Audit</p>
           <p class="io-price-num">$395</p>
           <p class="io-price-sub">One time. No contract.</p>
           <p class="io-price-note">Our photo shoots alone start at $500. The social media audit is included.</p>
-          <a class="btn btn-primary" href="#claim" data-io-cta="price">Claim this offer</a>
+          <a class="btn btn-primary" href="#claim" data-io-cta="claim_price">Claim this offer</a>
           <p class="io-price-fine">For first-time clients. Shoots booked by January 31, 2027.</p>
         </div>
       </div>
@@ -1153,7 +1153,7 @@ body.pf-lock .mcta { display: none; }
   ];
 
   function esc(s) { return s.replace(/&/g, '&amp;'); }
-  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/strategy/", "digital-optimization": "/digital-setup/", "digital-marketing": "/marketing/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "intro": "/intro/", "portfolio": "/portfolio/"};
+  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/strategy/", "digital-optimization": "/digital-setup/", "digital-marketing": "/marketing/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "intro": "/introphoto/", "portfolio": "/portfolio/"};
   var GFG_ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
   function gfgPath(id) { id = GFG_ALIAS[id] || id; return GFG_SLUG[id] || '/'; }
   function $id(i) { return document.getElementById(i) || document.createElement('div'); }
@@ -1709,10 +1709,20 @@ body.pf-lock .mcta { display: none; }
     form.elements.message.value = ['Business: ' + (v('io-biz') || '-'), 'Instagram or website: ' + (v('io-handle') || '-'), '', v('io-notes')].join('\n').trim();
   }, true);
   new MutationObserver(function () { if (!btn.disabled && btn.textContent !== label) btn.textContent = label; }).observe(btn, { childList: true });
+  // Click tracking for ad reporting. Each click on this page sends exactly one of:
+  //   intro_call       a Call button or phone link        (click_location)
+  //   intro_claim      a Claim this offer button           (click_location)
+  //   intro_form_send  the form's submit button            (generate_lead also fires once it sends)
+  //   intro_other_click any other link, button, or FAQ     (click_text, click_url)
+  function push(ev, o) { window.dataLayer = window.dataLayer || []; o.event = ev; window.dataLayer.push(o); }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-io-cta]');
-    if (a && window.dataLayer) window.dataLayer.push({ event: 'intro_offer_cta', cta_location: a.getAttribute('data-io-cta') });
-  });
+    var el = e.target.closest('a, button, summary'); if (!el) return;
+    var href = el.getAttribute('href') || '', io = el.getAttribute('data-io-cta') || '', m = el.getAttribute('data-mcta') || '';
+    if (href.indexOf('tel:') === 0) return push('intro_call', { click_location: io || (m ? 'sticky_bar' : 'other') });
+    if (io.indexOf('claim') === 0 || m === 'book') return push('intro_claim', { click_location: io ? io.slice(6) : 'sticky_bar' });
+    if (el.type === 'submit' && el.form === form) return push('intro_form_send', { form_source: 'intro' });
+    push('intro_other_click', { click_text: (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80), click_url: el.href || '' });
+  }, true);
 })();
 </script><!--/gfg-io-js-->
 </body></html>
