@@ -42,10 +42,10 @@ function build() {
       ] },
   ];
   var STEPS = [
-    ['Talk', 'Free · 20 min', 'A quick call about your business, goals, and budget.', 'An honest read on whether we fit.'],
-    ['Plan', 'Within 1 week', 'We scope the work and send a written proposal.', 'A clear scope and price, in writing.'],
-    ['Do', 'Typically 4–8 weeks', 'We run the research or build the work, with regular check-ins. AI speeds up the work; people make the calls.', 'No surprises along the way.'],
-    ['Review', 'Ongoing', 'We walk you through the results in plain language.', 'Clear next steps you can act on.']
+    ['Talk', 'Free · 20 min', 'A quick call about your business, goals, and budget.'],
+    ['Plan', 'Within 1 week', 'We scope the work and send a written proposal with a clear price.'],
+    ['Do', 'Typically 4–8 weeks', 'We do the research or build the work, with regular check-ins.'],
+    ['Review', 'Ongoing', 'We walk you through the results and clear next steps.']
   ];
 
   function esc(s) { return s.replace(/&/g, '&amp;'); }
@@ -65,7 +65,7 @@ function build() {
   }).join('');
   out['all-core'] = coreCards;
   var steps = STEPS.map(function (st, i) {
-    return '<li><span class="n" aria-hidden="true"></span><span class="when">' + st[1] + '</span><strong>' + esc(st[0]) + '</strong><span class="d">' + st[2] + '</span><span class="get">' + st[3] + '</span></li>';
+    return '<li><span class="n" aria-hidden="true"></span><span class="when">' + st[1] + '</span><strong>' + esc(st[0]) + '</strong><span class="d">' + st[2] + '</span></li>';
   }).join('');
   out['home-steps'] = steps;
   out['svc-steps'] = steps;
