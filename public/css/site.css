@@ -346,7 +346,7 @@ main section.view { padding-block: 0; }
 .steps::before { content: ""; position: absolute; top: 19px; left: 20px; right: calc(25% - 4px); height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-mid)); }
 .steps li { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 @supports (grid-template-rows: subgrid) { .steps { grid-template-rows: repeat(5, auto); row-gap: 0; } .steps li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 6px; align-items: start; } .steps .when { justify-self: start; } .steps .get { margin-top: 0; } }
-.steps .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; margin-bottom: 10px; box-shadow: 0 0 0 6px var(--paper); position: relative; z-index: 1; }
+.steps .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 600; margin-bottom: 10px; box-shadow: 0 0 0 6px var(--paper); position: relative; z-index: 1; }
 .steps .n::after { counter-increment: s; content: counter(s); font-size: 1rem; }
 .steps .when { align-self: flex-start; font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
 .steps strong { font-family: var(--f-display); font-weight: 600; font-size: 1.4rem; letter-spacing: -0.02em; margin-top: 4px; }
@@ -539,7 +539,7 @@ main section.view { padding-block: 0; }
 .pkgs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pkg { position: relative; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .pkg-rec { border: 2px solid var(--accent); box-shadow: var(--shadow-lg); }
-.pkg-badge { position: absolute; top: -12px; left: 20px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; }
+.pkg-badge { position: absolute; top: -12px; left: 20px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; }
 .pkg h3 { font-size: 1.2rem; }
 .pkg-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .pkg-price span { width: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
@@ -809,10 +809,15 @@ footer.site .ph { color: #141917; }
 .brand-mark { width: auto; height: 30px; flex: none; display: block; }
 .brand-name { font-family: "Montserrat", var(--f-display); font-weight: 500; font-size: 0.98rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .brand-name span { color: inherit; font-weight: 500; }
+/* Brand Bible v1.2 / Logo Package v1.1: horizontal lockup = vector monogram, thin divider, two-line name */
+.brand { gap: 12px; }
+.brand-mark { height: 34px; }
+.brand-name { display: block; font-size: 0.82rem; line-height: 1.25; padding-left: 12px; border-left: 1px solid currentColor; white-space: nowrap; }
+.brand-name span { display: block; }
 footer.site .brand-mark { background: #F6F8F7; border-radius: 8px; padding: 5px 6px; height: 40px; box-sizing: border-box; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-mark { background: #F6F8F7; border-radius: 7px; padding: 4px 5px; height: 34px; box-sizing: border-box; } }
 :root[data-theme="dark"] .brand-mark { background: #F6F8F7; border-radius: 7px; padding: 4px 5px; height: 34px; box-sizing: border-box; }
-@media (max-width: 520px) { header .brand-mark { height: 26px; } header .brand-name { font-size: 0.8rem; letter-spacing: 0.08em; } }
+@media (max-width: 520px) { header .brand-mark { height: 30px; } header .brand-name { font-size: 0.74rem; letter-spacing: 0.12em; padding-left: 10px; } header .brand { gap: 10px; } }
 
 /* Process steps (home + services): compact, one line each */
 .steps-compact { gap: 20px; }
@@ -898,7 +903,7 @@ body.pf-lock .mcta { display: none; }
 .hs-card > *:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 4px; }
 .hs-track.hs-jump .hs-card > *, .hs-track.hs-jump img { transition: none; }
 .hs-end > a { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 2.4vw, 34px); background: var(--accent); color: var(--accent-ink); text-decoration: none; text-align: left; }
-.hs-end .k { font: 500 0.78rem/1 "Montserrat", var(--f-body); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.hs-end .k { font: 600 0.78rem/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 .hs-end .t { font: 600 var(--s-2)/1.12 var(--f-display); }
 .hs-end .a { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--accent-ink); color: var(--accent); font: 600 1.4rem/1 var(--f-body); transition: transform .4s var(--hs-ease); }
 .hs-end.is-active > a:hover .a { transform: translateX(6px); }

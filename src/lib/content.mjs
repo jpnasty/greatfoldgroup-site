@@ -98,7 +98,7 @@ function build() {
       { n: 'Social media audit', p: '$250', d: 'A review of your Instagram, Facebook, and Google profiles with a short visual report and your top fixes.' },
       { n: 'Website audit', p: '$500', d: 'Speed, search, tracking, and how easy it is to call or book from a phone. $750 when we also review your Google Analytics and Search Console data.' },
       { n: 'Audit bundle', p: '$650', d: 'Both audits, plus a check that your name, hours, logo, and photos match across Google, Yelp, your website, and Instagram.' },
-      { n: 'Brand refresh', p: '$1,000 – $2,000', d: 'An updated logo, colors, and fonts, with a one-page guide so everything looks like the same business.' },
+      { n: 'Brand refresh', p: '$1,000–$2,000', d: 'An updated logo, colors, and fonts, with a one-page guide so everything looks like the same business.' },
       { n: 'Full Blueprint', p: '$6,500', d: 'Customer research, a competitor and pricing review, and a complete go-to-market plan: who to target, what to say, and where to spend.' },
       { n: 'Advisory retainer', pre: 'From', p: '$1,500', u: '/mo', d: 'Regular check-ins, data review, and a senior second opinion when you need one. Hourly consulting is $150/hr.' }
     ] },
@@ -106,7 +106,7 @@ function build() {
       { n: 'Starter website', p: '$1,500', d: 'A clean 1–3 page site with easy ways to call or book. A full site with more pages is $2,500.' },
       { n: 'Site Care', care: true, d: 'Hosting and upkeep for your website. Pay yearly and get two months free.' },
       { n: 'Photo shoot', pre: 'From', p: '$500', d: 'On-site photos of your space, team, and products, edited and ready to post.' },
-      { n: 'Content and posting', p: '$400 – $800', u: '/mo', d: 'Fresh photos and posts each month, scheduled for you. Pick a light plan or a full one.' },
+      { n: 'Content and posting', p: '$400–$800', u: '/mo', d: 'Fresh photos and posts each month, scheduled for you. Pick a light plan or a full one.' },
       { n: 'Ads management', pre: 'From', p: '$150', u: '/mo', d: 'Google, Meta, and TikTok campaigns with a plain-language monthly report. Ad spend is paid to the platforms directly.' }
     ] }
   ];
@@ -250,7 +250,7 @@ function build() {
           '</div>' +
           '<aside class="talk-card">' +
             '<p class="talk-line"><span class="nw">Not sure where to start?</span> <span class="nw">Free 20-minute call.</span></p><p class="talk-sub">No pressure, just an honest assessment.</p>' +
-            '<a class="btn btn-primary talk-btn" href="#contact" data-go="contact">Let’s Talk Right Now</a>' +
+            '<a class="btn btn-primary talk-btn" href="#contact" data-go="contact">Let’s Talk Today</a>' +
           '</aside>' +
         '</div>' +
         '<div class="fit-pair">' +
@@ -279,7 +279,7 @@ function build() {
         '<p class="lede">Call, email, or send a short note. Jason personally replies to every message, usually within a day.</p>' +
         '<div class="direct">' +
           '<div class="direct-row"><div><div class="v" id="' + p + '-phone" data-copy-value="(424) 253-5313"><a href="tel:+14242535313">Call Us Today</a></div></div><button class="copy" data-copy="' + p + '-phone" type="button">Copy</button></div>' +
-          (isHome ? '<div class="direct-row"><div><div class="v" id="' + p + '-email" data-copy-value="jason@greatfoldgroup.com"><a href="mailto:jason@greatfoldgroup.com">Email us today!</a></div></div><button class="copy" data-copy="' + p + '-email" type="button">Copy</button></div>' : '') +
+          (isHome ? '<div class="direct-row"><div><div class="v" id="' + p + '-email" data-copy-value="jason@greatfoldgroup.com"><a href="mailto:jason@greatfoldgroup.com">Email Us Today</a></div></div><button class="copy" data-copy="' + p + '-email" type="button">Copy</button></div>' : '') +
         '</div>' +
         /*gfg-social*/'<div class="contact-social"><h2>Connect with us</h2><div class="social"><a href="https://www.facebook.com/profile.php?id=61596285054375" target="_blank" rel="noopener" data-social="facebook" aria-label="Great Fold Group on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M15.2 7.6h-1.7a2.4 2.4 0 0 0-2.4 2.4V22M8.7 13h6"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/greatfoldgroup/" target="_blank" rel="noopener" data-social="instagram" aria-label="Great Fold Group on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg><span>Instagram</span></a></div></div>' +/*/gfg-social*/
       '</div>' +
