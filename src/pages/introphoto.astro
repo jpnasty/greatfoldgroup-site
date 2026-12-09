@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base page="intro" cta={false} callBarBook={{ href: "#claim", label: "Claim for $395" }}>
+<Fragment slot="meta">
+<title>Intro Offer: Photo Shoot + Social Media Audit for $395 | Great Fold Group</title>
+<meta name="description" content="A professional photo shoot at your business plus a social media audit, for a $395 intro price. For bars, restaurants, salons, and shops around Los Angeles.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://greatfoldgroup.com/introphoto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Fold Group">
+<meta property="og:title" content="Intro Offer: Photo Shoot + Social Media Audit for $395 | Great Fold Group">
+<meta property="og:description" content="A professional photo shoot at your business plus a social media audit, for a $395 intro price. For bars, restaurants, salons, and shops around Los Angeles.">
+<meta property="og:url" content="https://greatfoldgroup.com/introphoto/">
+<meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" id="ld-main">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://greatfoldgroup.com/#business", "name": "Great Fold Group", "legalName": "Great Fold Group LLC", "url": "https://greatfoldgroup.com/", "logo": "https://greatfoldgroup.com/icon-512.png", "image": "https://greatfoldgroup.com/og-image.png", "description": "Consumer research, marketing strategy, websites and tracking, and ads management for small businesses.", "telephone": "+1-424-253-5313", "email": "jason@greatfoldgroup.com", "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Los Angeles"}, {"@type": "Country", "name": "United States"}], "priceRange": "$$", "founder": {"@type": "Person", "@id": "https://greatfoldgroup.com/about/#jason", "name": "Jason Parnass"}, "knowsAbout": ["Consumer research", "Customer segmentation", "Pricing research", "Marketing strategy", "Conversion tracking", "Google Ads", "Meta ads"], "sameAs": ["https://www.facebook.com/profile.php?id=61596285054375", "https://www.instagram.com/greatfoldgroup/"]}</script>
+</Fragment>
+<Fragment slot="head">
+<style is:inline id="gfg-io-css">
+.io-hero { position: relative; overflow: hidden; background: #141917; color: #F6F8F7; isolation: isolate; }
+.io-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.io-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(20,25,23,.94) 0%, rgba(20,25,23,.82) 45%, rgba(20,25,23,.45) 100%); }
+.io-hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; padding-block: 88px 96px; }
+.io-hero h1 { color: #FFFFFF; max-width: 18ch; }
+.io-hero .lede { color: rgba(255,255,255,.84); font-size: 1.15rem; max-width: 46ch; }
+.io-hero .eyebrow { background: rgba(255,255,255,.12); color: #FFFFFF; backdrop-filter: blur(6px); }
+.io-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.io-price { background: var(--sheet); color: var(--ink); border-radius: var(--r-lg); padding: 32px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 6px; max-width: 400px; justify-self: end; width: 100%; }
+.io-price p { margin: 0; }
+.io-price-name { font: 600 0.8rem/1.3 var(--f-body); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.io-price-num { font: 700 3.6rem/1 var(--f-display); letter-spacing: -0.03em; margin-top: 6px !important; }
+.io-price-sub { font-weight: 600; }
+.io-price-note { color: var(--ink-soft); font-size: var(--s-small); margin: 8px 0 18px !important; }
+.io-price .btn { width: 100%; }
+.io-price-fine { color: var(--ink-soft); font-size: 0.8rem; text-align: center; margin-top: 10px !important; }
+#intro .band { padding-block: 48px; }
+.io-head { margin-bottom: 24px; }
+.io-head h2 { max-width: 24ch; }
+.io-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.io-card { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px; box-shadow: var(--shadow); }
+.io-card h3 { font-size: 1.4rem; margin: 16px 0 18px; }
+.io-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.io-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.io-list li { display: flex; gap: 10px; align-items: flex-start; }
+.io-list svg { flex: none; color: var(--accent-mid); margin-top: 2px; }
+.io-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.io-strip a { display: block; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; background: var(--line); box-shadow: var(--shadow); }
+.io-strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.io-strip a:hover img { transform: scale(1.04); }
+.io-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.io-steps li { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+.io-steps h3 { font-size: 1.2rem; margin: 14px 0 6px; }
+.io-steps p { color: var(--ink-soft); margin: 0; }
+.io-n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 1.05rem/1 var(--f-display); }
+#claim { scroll-margin-top: 64px; }
+.io-claim { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+.io-faq { margin-top: 12px; border-top: 1px solid var(--line); }
+.io-q { border-bottom: 1px solid var(--line); }
+.io-q summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font: 600 1.02rem/1.35 var(--f-body); position: relative; }
+.io-q summary::-webkit-details-marker { display: none; }
+.io-q summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 500 1.4rem/1 var(--f-body); color: var(--accent); }
+.io-q[open] summary::after { content: "−"; }
+.io-q p { margin: 0 0 16px; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .io-hero-grid, .io-claim { grid-template-columns: 1fr; gap: 32px; }
+  .io-price { justify-self: start; }
+  .io-strip { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .io-hero-grid { padding-block: 40px 44px; }
+  #intro .band { padding-block: 32px; }
+  .io-head { margin-bottom: 18px; }
+  .io-hero::after { background: linear-gradient(180deg, rgba(20,25,23,.9) 0%, rgba(20,25,23,.86) 100%); }
+  .io-hero-cta .btn { flex: 1 1 100%; }
+  .io-price { padding: 26px; max-width: none; }
+  .io-steps { grid-template-columns: 1fr; }
+  .io-cards { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+  .io-card { padding: 16px 14px; border-radius: var(--r-md); }
+  .io-card h3 { font-size: 1.1rem; margin: 12px 0 12px; }
+  .io-ic { width: 40px; height: 40px; border-radius: 11px; }
+  .io-ic svg { width: 22px; height: 22px; }
+  .io-list { gap: 10px; font-size: 0.95rem; line-height: 1.4; }
+  .io-list li { gap: 6px; }
+  .io-list svg { width: 16px; height: 16px; }
+  .io-strip { gap: 8px; }
+  .io-strip a { border-radius: var(--r-sm); }
+}
+@media (prefers-reduced-motion: reduce) { .io-strip img { transition: none; } }
+</style>
+</Fragment>
+  <section class="view" id="intro" data-view="">
+    <div class="io-hero">
+      <img class="io-hero-bg" src="/img/work/craftsman-cocktail-bar.webp" alt="" aria-hidden="true" fetchpriority="high">
+      <div class="wrap io-hero-grid">
+        <div class="stack io-hero-copy">
+          <span class="eyebrow">Intro offer for local businesses</span>
+          <h1>Look as good online as you do in person.</h1>
+          <p class="lede">We come to your bar, restaurant, salon, or shop, shoot the photos your feed is missing, and show you what to fix on your social pages. One visit, one intro price.</p>
+          <div class="io-hero-cta"><a class="btn btn-primary" href="#claim" data-io-cta="claim_hero">Claim this offer</a><a class="btn btn-outline-light" href="tel:+14242535313" data-io-cta="hero">Call</a></div>
+        </div>
+        <div class="io-price" aria-label="Offer price">
+          <p class="io-price-name">Intro Shoot + Social Audit</p>
+          <p class="io-price-num">$395</p>
+          <p class="io-price-sub">One time. No contract.</p>
+          <p class="io-price-note">Our photo shoots alone start at $500. The social media audit is included.</p>
+          <a class="btn btn-primary" href="#claim" data-io-cta="claim_price">Claim this offer</a>
+          <p class="io-price-fine">For first-time clients. Shoots booked by January 31, 2027.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" id="io-get"><div class="wrap">
+      <div class="stack io-head"><span class="eyebrow">What you get</span><h2>Two things most local businesses need, in one visit.</h2></div>
+      <div class="io-cards">
+        <article class="io-card"><div class="io-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg></div><h3>A photo shoot</h3><ul class="io-list"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Up to 1 hour on site</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>15 edited photos</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sized for social, Google, and web</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Yours to keep and use</span></li></ul></article>
+        <article class="io-card"><div class="io-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 11l2 2 4-4.5"/></svg></div><h3>A social media audit</h3><ul class="io-list"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Instagram, Facebook, and Google review</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>How you stack up locally</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Visual PDF report</span></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>30-minute walkthrough call</span></li></ul></article>
+      </div>
+    </div></div>
+
+    <div class="band tint"><div class="wrap">
+      <div class="sec-head"><div class="stack"><span class="eyebrow">Portfolio</span><h2>The proof is in the photos.</h2><p class="lede">A few of our past shoots at bars, breweries, and restaurants around Los Angeles.</p></div><a class="more" href="/portfolio/">See the full portfolio →</a></div>
+      <div class="io-strip"><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/chicken-waffle-stack-600.webp" alt="Close-up of crispy fried chicken on a round waffle with herb butter" decoding="async"></a><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/berkshire-mule-600.webp" alt="Copper mule mug topped with fresh mint beside a cocktail with an orchid" decoding="async"></a><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/villains-tavern-beer-600.webp" alt="Glass of beer on a bar top with the Villains sign glowing behind it" decoding="async"></a><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/bartender-prep-600.webp" alt="Bartender working behind a bar lined with fresh herbs, jars and oranges" decoding="async"></a><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/tattoo-artist-600.webp" alt="Tattoo artist leaning in over a client in low light" decoding="async"></a><a href="/portfolio/" aria-label="See the full portfolio"><img src="/img/work/fried-chicken-mule-600.webp" alt="Basket of fried chicken with hot sauce next to a copper mule mug" decoding="async"></a></div>
+    </div></div>
+
+    <div class="band"><div class="wrap">
+      <div class="stack io-head"><span class="eyebrow">How it works</span><h2>Three steps. About two weeks.</h2></div>
+      <ol class="io-steps">
+        <li><span class="io-n">1</span><h3>Claim your spot</h3><p>Send the form below or call. We’ll reply within a day to pick a shoot date.</p></li>
+        <li><span class="io-n">2</span><h3>We shoot and review</h3><p>We visit for up to an hour. While we edit your photos, we audit your social pages.</p></li>
+        <li><span class="io-n">3</span><h3>Get your photos and plan</h3><p>Within a week of the shoot you get your edited photos and your audit report, then we walk you through it on a short call.</p></li>
+      </ol>
+    </div></div>
+
+    <div class="band tint" id="claim"><div class="wrap io-claim">
+      <div class="stack">
+        <span class="eyebrow">Claim the offer</span>
+        <h2>Book your intro shoot for $395.</h2>
+        <p class="lede">Tell us a little about your business. We reply to every message, usually within a day.</p>
+        <div class="io-faq"><details class="io-q"><summary>Who is this for?</summary><p>Local businesses in the San Fernando Valley and around Los Angeles, like bars, restaurants, breweries, salons, shops, and studios. If customers find you on Instagram or Google, it’s for you.</p></details><details class="io-q"><summary>Is there a catch?</summary><p>No contract and no obligation. The photos and the audit are yours to keep. If you want help with the fixes afterward, we’ll quote it, and you can decide then.</p></details><details class="io-q"><summary>What do I need to do?</summary><p>Pick a time when your space looks its best and have a few dishes, drinks, or products ready. We’ll send a short shot list before the visit so nothing gets missed.</p></details><details class="io-q"><summary>Can I add more photos or video?</summary><p>Yes. Tell us on the form and we’ll quote extra photos, short video clips, or a longer shoot.</p></details><details class="io-q"><summary>How long is the offer open?</summary><p>Intro pricing is for first-time clients and is open for shoots booked by January 31, 2027.</p></details></div>
+      </div>
+      <form class="inquiry" novalidate="" data-form="intro" name="contact" method="POST"><input type="hidden" name="source" value="Intro offer page"><input type="hidden" name="topic" value="Intro offer: photo shoot + social audit"><input type="hidden" name="message" value=""><p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h3>Claim your intro shoot</h3><div class="row2"><div class="field"><label for="io-name">Name</label><input id="io-name" name="name" autocomplete="name" required=""></div><div class="field"><label for="io-mail">Email</label><input id="io-mail" name="email" type="email" autocomplete="email" required=""></div></div><div class="row2"><div class="field"><label for="io-tel">Phone <span class="opt">(optional)</span></label><input id="io-tel" name="phone" type="tel" autocomplete="tel"></div><div class="field"><label for="io-biz">Business name</label><input id="io-biz" name="io-biz" autocomplete="organization"></div></div><div class="field"><label for="io-handle">Instagram or website <span class="opt">(optional)</span></label><input id="io-handle" name="io-handle" placeholder="@yourbusiness"></div><div class="field"><label for="io-notes">Anything we should know? <span class="opt">(optional)</span></label><textarea id="io-notes" name="io-notes" placeholder="Best days for a shoot, what you’d like photographed, or what isn’t working on social."></textarea></div><p class="err" hidden=""></p><div><button class="btn btn-primary" type="submit">Claim my intro shoot</button></div><p class="form-note">We only use your details to reply to you.</p><div class="sent" hidden="">Thanks! Your spot is saved. We’ll reply within a day to pick a shoot date.</div></form>
+    </div></div>
+  </section>
+<Fragment slot="end">
+<script is:inline id="gfg-io-js">
+(function () {
+  var form = document.querySelector('form[data-form="intro"]'); if (!form) return;
+  var q = new URLSearchParams(location.search);
+  var tag = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (k) { return q.get(k); }).filter(Boolean).join(' / ');
+  if (tag) form.elements.source.value = ('Intro offer page (' + tag + ')').slice(0, 100);
+  var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
+  // Runs before the site's form handler: fold the extra fields into the message the lead sheet stores.
+  document.addEventListener('submit', function (e) {
+    if (e.target !== form) return;
+    var v = function (n) { return form.elements[n].value.trim(); };
+    form.elements.message.value = ['Business: ' + (v('io-biz') || '-'), 'Instagram or website: ' + (v('io-handle') || '-'), '', v('io-notes')].join('\n').trim();
+  }, true);
+  new MutationObserver(function () { if (!btn.disabled && btn.textContent !== label) btn.textContent = label; }).observe(btn, { childList: true });
+  // Click tracking for ad reporting. Each click on this page sends exactly one of:
+  //   intro_call       a Call button or phone link        (click_location)
+  //   intro_claim      a Claim this offer button           (click_location)
+  //   intro_form_send  the form's submit button            (generate_lead also fires once it sends)
+  //   intro_other_click any other link, button, or FAQ     (click_text, click_url)
+  function push(ev, o) { window.dataLayer = window.dataLayer || []; o.event = ev; window.dataLayer.push(o); }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a, button, summary'); if (!el) return;
+    var href = el.getAttribute('href') || '', io = el.getAttribute('data-io-cta') || '', m = el.getAttribute('data-mcta') || '';
+    if (href.indexOf('tel:') === 0) return push('intro_call', { click_location: io || (m ? 'sticky_bar' : 'other') });
+    if (io.indexOf('claim') === 0 || m === 'book') return push('intro_claim', { click_location: io ? io.slice(6) : 'sticky_bar' });
+    if (el.type === 'submit' && el.form === form) return push('intro_form_send', { form_source: 'intro' });
+    push('intro_other_click', { click_text: (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80), click_url: el.href || '' });
+  }, true);
+})();
+</script>
+</Fragment>
+</Base>

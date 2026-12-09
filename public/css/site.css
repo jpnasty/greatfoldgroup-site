@@ -1,56 +1,5 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Terms of Use | Great Fold Group</title>
-<meta name="description" content="The terms for using the Great Fold Group website.">
-<link rel="canonical" href="https://greatfoldgroup.com/terms/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Great Fold Group">
-<meta property="og:title" content="Terms of Use | Great Fold Group">
-<meta property="og:description" content="The terms for using the Great Fold Group website.">
-<meta property="og:url" content="https://greatfoldgroup.com/terms/">
-<meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#141917">
-<script>window.GFG_PAGE = "terms";</script>
-<script type="application/ld+json" id="ld-main">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://greatfoldgroup.com/#business", "name": "Great Fold Group", "legalName": "Great Fold Group LLC", "url": "https://greatfoldgroup.com/", "logo": "https://greatfoldgroup.com/icon-512.png", "image": "https://greatfoldgroup.com/og-image.png", "description": "Consumer research, marketing strategy, websites and tracking, and ads management for small businesses.", "telephone": "+1-424-253-5313", "email": "jason@greatfoldgroup.com", "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Los Angeles"}, {"@type": "Country", "name": "United States"}], "priceRange": "$$", "founder": {"@type": "Person", "@id": "https://greatfoldgroup.com/about/#jason", "name": "Jason Parnass"}, "knowsAbout": ["Consumer research", "Customer segmentation", "Pricing research", "Marketing strategy", "Conversion tracking", "Google Ads", "Meta ads"], "sameAs": ["https://www.facebook.com/profile.php?id=61596285054375", "https://www.instagram.com/greatfoldgroup/"]}</script>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<script>
-/* Privacy-aware tag setup. Ads tags (Google Ads, Meta) only run when the visitor
-   has not opted out and the browser is not sending Global Privacy Control. */
-(function () {
-  var KEY = 'gfg-optout', stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) {}
-  var gpc = navigator.globalPrivacyControl === true;
-  var optOut = gpc || stored === '1';
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  var ads = optOut ? 'denied' : 'granted';
-  window.gtag('consent', 'default', { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: 'granted' });
-  window.dataLayer.push({ event: 'gfg_privacy', ads_allowed: !optOut, gpc: gpc });
-  window.gfgPrivacy = {
-    optedOut: optOut, gpc: gpc,
-    set: function (out) { try { if (out) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
-  };
-  var GTM_ID = 'GTM-TZ76LSF5';
-  if (GTM_ID) {
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    var j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
-    document.head.appendChild(j);
-  }
-})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&amp;family=Sora:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
-<style>
+/* Great Fold Group site styles. Shared by every page. */
+
 /* Layout: modern consultancy. Full-width color bands, rounded cards with soft depth, one big image-led hero. */
 :root {
   --paper: #F6F8F7;
@@ -578,6 +527,9 @@ main section.view { padding-block: 0; }
 @media (max-width: 760px) { .web-pair { grid-template-columns: 1fr; } }
 
 /* Headshot */
+.resume-line { margin: -8px 0 0; font-size: 0.9rem; color: var(--on-night-soft); }
+.resume-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); white-space: nowrap; }
+.resume-link:hover, .resume-link:focus-visible { color: var(--on-night); text-decoration-color: currentColor; }
 .portrait-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); }
 .portrait-img.small { aspect-ratio: 1 / 1; max-width: 320px; }
 .founder-quote { margin: 4px 0 0; padding-left: 18px; border-left: 3px solid var(--accent-mid); font-family: var(--f-display); font-size: 1.15rem; line-height: 1.45; letter-spacing: -0.01em; color: var(--on-night); }
@@ -861,9 +813,9 @@ footer.site .brand-mark { background: #F6F8F7; border-radius: 8px; padding: 5px 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-mark { background: #F6F8F7; border-radius: 7px; padding: 4px 5px; height: 34px; box-sizing: border-box; } }
 :root[data-theme="dark"] .brand-mark { background: #F6F8F7; border-radius: 7px; padding: 4px 5px; height: 34px; box-sizing: border-box; }
 @media (max-width: 520px) { header .brand-mark { height: 26px; } header .brand-name { font-size: 0.8rem; letter-spacing: 0.08em; } }
-</style>
 
-<!--gfg-mcta--><style id="gfg-mcta-css">
+/* Phone call bar */
+
 .mcta { display: none; }
 @media (max-width: 760px) {
   .mcta { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -878,10 +830,9 @@ footer.site .brand-mark { background: #F6F8F7; border-radius: 8px; padding: 5px 
   body.has-mcta footer.site { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .mcta { transition: none; } }
-</style><!--/gfg-mcta-->
 
+/* Portfolio page */
 
-<style id="gfg-pf-css">
 .pf-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .pf-chip { font: 600 0.92rem/1 var(--f-body); padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .pf-chip:hover { border-color: var(--ink-soft); }
@@ -916,714 +867,57 @@ body.pf-lock .mcta { display: none; }
 .home-work a:hover img { transform: scale(1.04); }
 @media (max-width: 760px) { .home-work { grid-template-columns: repeat(2, 1fr); gap: 10px; } .home-work a { border-radius: var(--r-sm); } }
 @media (prefers-reduced-motion: reduce) { .pf-item img, .home-work img, .pf-cap { transition: none; } }
-</style><!--/gfg-pf-css-->
-</head>
-<body>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" data-go="home" aria-label="Great Fold Group home">
-      <img class="brand-mark" src="/img/gfg-mark.webp" width="43" height="30" alt="" aria-hidden="true">
-      <span class="brand-name">Great Fold <span>Group</span></span>
-    </a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="main" id="main-nav" aria-label="Main">
-      <a href="/services/" data-go="services">Services</a>
-      <a href="/portfolio/" data-go="portfolio">Portfolio</a>
-      <a href="/pricing/" data-go="pricing">Pricing</a>
-      <a href="/about/" data-go="about">About</a>
-      <a class="btn btn-primary" href="/contact/" data-go="contact">Contact</a>
-    </nav>
-  </div>
-</header>
+/* Home photo slider */
 
-<main>
-  <section class="view" id="terms" data-view="">
-    <div class="wrap page-top">
-      <div class="stack">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-go="home">Home</a><span>/</span><span>Terms of use</span></nav>
-        <h1>Terms of use</h1>
-        <p class="lede">The rules for using this website.</p>
-        <p class="policy-date">Effective date: October 30, 2026</p>
-      </div>
-    </div>
-    <div class="band" style="padding-top:16px"><div class="wrap"><div class="policy">
-      <p>These terms apply to your use of the Great Fold Group website, operated by Great Fold Group LLC (“we,” “us”). By using the site, you agree to them. If you don’t agree, please don’t use the site.</p>
+.hs { --hs-h: clamp(320px, 34vw, 470px); --hs-gap: clamp(14px, 1.8vw, 26px); --hs-ease: cubic-bezier(.16, 1, .3, 1); position: relative; margin-top: 6px; }
+.hs-vp { overflow: hidden; touch-action: pan-y; cursor: grab; padding: 14px 0 10px; -webkit-user-select: none; user-select: none; }
+.hs-vp.is-drag { cursor: grabbing; }
+.hs-track { display: flex; align-items: center; gap: var(--hs-gap); will-change: transform; }
+.hs-card { flex: 0 0 auto; height: var(--hs-h); aspect-ratio: var(--ar); max-width: 82vw; margin: 0; }
+.hs-card > button, .hs-card > a { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: var(--night-2); box-shadow: var(--shadow); cursor: inherit; color: inherit; transform: scale(.84); opacity: .4; filter: saturate(.55); transition: transform .8s var(--hs-ease), opacity .6s ease, filter .6s ease, box-shadow .6s ease; }
+.hs-card.is-near > * { transform: scale(.9); opacity: .68; filter: saturate(.8); }
+.hs-card.is-active > * { transform: none; opacity: 1; filter: none; box-shadow: var(--shadow-lg); }
+.hs-card.is-active > button { cursor: zoom-in; }
+.hs-vp.is-drag .hs-card > * { cursor: grabbing; }
+.hs-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; transition: transform 1.2s var(--hs-ease); }
+.hs-card.is-active > button:hover img { transform: scale(1.035); }
+.hs-card > *:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 4px; }
+.hs-track.hs-jump .hs-card > *, .hs-track.hs-jump img { transition: none; }
+.hs-end > a { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 2.4vw, 34px); background: var(--accent); color: var(--accent-ink); text-decoration: none; text-align: left; }
+.hs-end .k { font: 500 0.78rem/1 "Montserrat", var(--f-body); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.hs-end .t { font: 600 var(--s-2)/1.12 var(--f-display); }
+.hs-end .a { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--accent-ink); color: var(--accent); font: 600 1.4rem/1 var(--f-body); transition: transform .4s var(--hs-ease); }
+.hs-end.is-active > a:hover .a { transform: translateX(6px); }
+.hs-meta { display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); margin-top: 18px; }
+.hs-cap { flex: 1 1 auto; min-width: 0; transition: opacity .25s ease, transform .25s ease; }
+.hs-cap.is-out { opacity: 0; transform: translateY(6px); }
+.hs-cap strong { display: block; font: 600 1.1rem/1.3 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hs-cap span { display: block; margin-top: 2px; color: var(--ink-soft); font: 500 0.85rem/1.3 var(--f-body); font-variant-numeric: tabular-nums; }
+.hs-bar { flex: 0 0 clamp(70px, 16vw, 220px); height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.hs-bar i { display: block; height: 100%; background: var(--accent-mid); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .8s var(--hs-ease); }
+.hs-btns { display: flex; gap: 8px; flex: 0 0 auto; }
+.hs-btn { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); font: 600 1.15rem/1 var(--f-body); cursor: pointer; transition: border-color .2s, background .2s; }
+.hs-btn:hover { border-color: var(--accent-mid); }
+.hs-btn:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .hs { --hs-h: min(68vw, 340px); --hs-gap: 12px; }
+  .hs-card { max-width: 84vw; }
+  .hs-card > button, .hs-card > a { border-radius: var(--r-sm); }
+  .hs-bar { display: none; }
+  .hs-btn { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-card > *, .hs-card img, .hs-cap, .hs-bar i, .hs-end .a { transition: none !important; } }
 
-      <h2>Information only, not professional advice</h2>
-      <p>Articles, examples, and other content on this site are general information about marketing and research. They are not advice for your specific business, and results described on the site are not a guarantee of future results.</p>
+/* Home photo band copy */
 
-      <h2>Client work</h2>
-      <p>Any services we provide are governed by a separate written agreement or proposal signed by you and us. If that agreement conflicts with these terms, the agreement controls.</p>
+.pf-acts { display: grid; grid-template-columns: auto auto; align-items: center; gap: 10px 14px; justify-items: start; }
+.pf-acts .pf-book { min-height: 44px; padding: 10px 18px; font-size: 0.95rem; }
+.pf-acts .pf-from { color: var(--ink-soft); font-size: var(--s-small); }
+.pf-acts .more { grid-column: 1 / -1; margin: 0; padding: 0; }
+@media (min-width: 761px) { .pf-acts { justify-items: end; } .pf-acts .more { justify-self: end; } }
 
-      <h2>Our content</h2>
-      <p>The text, graphics, images, logos, and design of this site belong to Great Fold Group or its licensors. You may view and share pages for personal or internal business use, but you may not copy, republish, or sell our content without written permission.</p>
+/* Photo titles stay hidden; alt text is kept */
 
-      <h2>Using the site</h2>
-      <p>Please don’t misuse the site: for example, by sending spam through the contact form, trying to break or overload the site, or submitting false information.</p>
-
-      <h2>Links to other sites</h2>
-      <p>We may link to other websites. We don’t control them and aren’t responsible for their content or practices.</p>
-
-      <h2>No warranty</h2>
-      <p>The site is provided “as is.” We work to keep it accurate and available, but we don’t promise it will always be error-free, complete, or uninterrupted.</p>
-
-      <h2>Limit of liability</h2>
-      <p>To the fullest extent the law allows, Great Fold Group is not liable for any indirect, incidental, or consequential damages arising from your use of the site.</p>
-
-      <h2>Privacy</h2>
-      <p>Our <a href="/privacy/" data-go="privacy">privacy policy</a> explains how we handle information you share with us.</p>
-
-      <h2>Governing law</h2>
-      <p>These terms are governed by the laws of the State of California. Any dispute will be handled in the state or federal courts located in Los Angeles County, California.</p>
-
-      <h2>Changes</h2>
-      <p>We may update these terms. The effective date at the top shows when they last changed.</p>
-
-      <h2>Contact us</h2>
-      <p>Questions about these terms? Email <a href="mailto:jason@greatfoldgroup.com">jason@greatfoldgroup.com</a>.</p>
-    </div></div></div>
-  </section>
-</main>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Example study" hidden=""><button type="button" class="lb-close" id="lb-close" aria-label="Close">×</button><img id="lb-img" alt=""></div>
-
-<section class="cta" id="cta-band" aria-label="Get in touch">
-  <div class="wrap">
-    <div class="cta-card">
-      <div>
-        <h2>Want to know where your marketing budget should go? Let’s talk.</h2>
-        <p class="meta">Or <a class="cta-call" href="tel:+14242535313">call me today</a> at (424) 253-5313</p>
-      </div>
-      <a class="btn btn-light" href="/contact/" data-go="contact">Let’s Talk Today</a>
-    </div>
-  </div>
-</section>
-
-<footer class="site">
-  <div class="wrap">
-    <div>
-      <a class="brand" href="/" data-go="home" aria-label="Great Fold Group home">
-        <img class="brand-mark" src="/img/gfg-mark.webp" width="43" height="30" alt="" aria-hidden="true">
-        <span class="brand-name">Great Fold Group</span>
-      </a>
-      <p style="max-width:34ch">Fortune 500 insights for small-business budgets.</p>
-      <!--gfg-social--><h4 class="social-h">Connect with us</h4><nav class="social" aria-label="Social media"><a href="https://www.facebook.com/profile.php?id=61596285054375" target="_blank" rel="noopener" data-social="facebook" aria-label="Great Fold Group on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M15.2 7.6h-1.7a2.4 2.4 0 0 0-2.4 2.4V22M8.7 13h6"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/greatfoldgroup/" target="_blank" rel="noopener" data-social="instagram" aria-label="Great Fold Group on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg><span>Instagram</span></a></nav><!--/gfg-social-->
-    </div>
-    <div>
-      <h4>Services</h4>
-      <nav aria-label="Services">
-        <a href="/strategy/" data-go="strategy">Strategy</a>
-        <a href="/digital-setup/" data-go="digital-optimization">Digital setup</a>
-        <a href="/marketing/" data-go="digital-marketing">Marketing</a>
-      </nav>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <nav aria-label="Company">
-        <a href="/portfolio/" data-go="portfolio">Portfolio</a>
-        <a href="/pricing/" data-go="pricing">Pricing</a>
-        <a href="/about/" data-go="about">About</a>
-        <a href="/contact/" data-go="contact">Contact</a>
-        <a href="/privacy/" data-go="privacy">Privacy policy</a>
-        <a href="/terms/" data-go="terms">Terms of use</a>
-        <a href="/privacy/#choices" data-go="privacy" data-anchor="choices">Do Not Sell or Share My Personal Information</a>
-      </nav>
-    </div>
-  </div>
-  <div class="legal"><div class="wrap"><span>© 2026 Great Fold Group LLC · Los Angeles, California</span></div></div>
-</footer>
-
-<script>
-(function () {
-  var SERVICES = [
-    { id: 'strategy', core: true, tag: 'Strategy', name: 'Strategy',
-      short: 'Customer research and a marketing plan: who to target, what to say, and where to spend.',
-      headline: 'Know who to win, and how to win them.',
-      intro: 'I start with research on your real customers, then turn what I learn into a plan you can follow: who to target, what to say, and where to spend. It’s the same approach big brands rely on, sized for your specific budget.',
-      get: ['Custom customer and market surveys', 'Customer segmentation and pricing research', 'Brand positioning and messaging', 'A marketing plan with priorities, budget, and timeline', 'KPIs and a measurement plan', 'Hourly consulting or a monthly advisory retainer when you need a senior second opinion'],
-      fit: ['You’re not sure who your best customers are', 'You’re spending on marketing but can’t tell what’s working', 'You face a big decision on pricing, a new product, or a new market', 'You want senior marketing expertise without a full-time hire'],
-      price: 'Studies start at $1,250', priceNote: 'Insights + strategy from $6,500. Advisory retainers from $1,500/month.',
-      faq: [
-        ['Do I need research before a strategy?', 'Not always. If you already have good customer data, I can start from it. If you don’t, a short study is the fastest way to stop guessing, and the plan is only as good as what it’s built on.'],
-        ['Can I book you by the hour?', 'Yes. Hourly consulting works well for a focused question, like reviewing an agency proposal or a campaign before it launches. For regular support, the Strategic Advisory Retainer starts at $1,500 per month.'],
-        ['Do you replace my marketing team or agency?', 'No. I work alongside them, or help you decide what to keep, change, or bring in-house.'],
-        ['Do you use AI?', 'Yes, and it’s part of how I keep big-brand research affordable. AI helps me draft surveys, process data, and spot patterns faster. Every question, finding, and recommendation is designed, checked, and delivered by me, not a machine. Your data stays private and is never used to train AI models.']
-      ] },
-    { id: 'digital-optimization', core: true, tag: 'Digital setup', name: 'Digital setup',
-      short: 'Websites, site care, and tracking so every lead counts.',
-      headline: 'Get your website and tracking ready to win customers.',
-      intro: 'Before you spend more on ads, I make sure what you already have works. I audit your website, social media, and ad accounts, connect your tools so every lead is tracked, and fix what’s holding you back, up to building a new site when that’s the better call. Then I can host it and keep it updated for you.',
-      get: ['An audit of your website, social pages, and ad accounts, with a plain-language report', 'Tracking for every call, form, and sale', 'Website and social fixes for speed, mobile, and a consistent look', 'A new website when a rebuild makes sense', 'Hosting, backups, and monthly updates with Site Care'],
-      fit: ['Your website gets visits but few inquiries', 'You don’t know where your leads come from', 'Your website and social pages don’t match', 'You’re about to spend more on ads'],
-      price: 'Audits start at $750', priceNote: 'New websites from $2,500. Site Care from $50/month.',
-      faq: [
-        ['Why optimize before running ads?', 'Ads send people to your website and social pages. If those don’t turn visitors into customers, or tracking is broken, you pay for clicks you can’t convert or measure.'],
-        ['Do I need a new website?', 'Often not. Targeted fixes are faster and cheaper, and I’ll tell you if a rebuild makes more sense.'],
-        ['Which platforms do you work with?', 'Most of them, including WordPress, Squarespace, Wix, Shopify, and custom sites, plus the major social and ad platforms.'],
-        ['Can you host and update my site?', 'Yes. Site Care Basic is $50 per month for hosting, SSL, backups, and a monthly health check, with updates billed at $75 an hour when you need them. Site Care Plus is $150 per month and adds up to 2 hours of updates each month.']
-      ] },
-    { id: 'digital-marketing', core: true, tag: 'Marketing', name: 'Marketing',
-      short: 'Google and social ads plus content creation, measured monthly.',
-      headline: 'Bring in new customers with ads you can measure.',
-      intro: 'With your foundation in place, I plan, launch, and manage campaigns on Google and social platforms, aimed at the customers your research says matter most. You see what each dollar brings back, in plain language.',
-      get: ['Google Ads setup and management', 'Social ads on Facebook, Instagram, and other platforms', 'Content creation: social posts, ad creative, and copy', 'An ongoing social media content plan', 'Audience targeting based on customer research', 'A monthly results report in plain language'],
-      fit: ['You need more leads or sales', 'You’re boosting posts without a plan', 'You can’t tell which ads pay off'],
-      price: 'Management starts at $150/month', priceNote: 'Ad spend is paid directly to the platforms.',
-      faq: [
-        ['Who pays for the ads?', 'You pay the ad platforms directly for ad spend. My fee covers planning and management.'],
-        ['Which platforms should I use?', 'It depends on where your customers spend their time. Research and early test results decide where the budget goes.'],
-        ['Do I need my digital setup done first?', 'Not always, but I check. If your website or tracking would waste ad spend, I’ll tell you before launching campaigns.']
-      ] },
-  ];
-  var STEPS = [
-    ['Talk', 'Free · 20 min', 'A quick call about your business, goals, and budget.', 'An honest read on whether we fit.'],
-    ['Plan', 'Within 1 week', 'I scope the work and send a written proposal.', 'A clear scope and price, in writing.'],
-    ['Do', 'Typically 4–8 weeks', 'I run the research or build the work, with regular check-ins. AI speeds up the work; people make the calls.', 'No surprises along the way.'],
-    ['Review', 'Ongoing', 'I walk you through the results in plain language.', 'Clear next steps you can act on.']
-  ];
-
-  function esc(s) { return s.replace(/&/g, '&amp;'); }
-  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/strategy/", "digital-optimization": "/digital-setup/", "digital-marketing": "/marketing/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/"};
-  var GFG_ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
-  function gfgPath(id) { id = GFG_ALIAS[id] || id; return GFG_SLUG[id] || '/'; }
-  function $id(i) { return document.getElementById(i) || document.createElement('div'); }
-
-  // Service cards (home + overview)
-  var core = SERVICES.filter(function (s) { return s.core; });
-  var also = SERVICES.filter(function (s) { return !s.core; });
-  var coreCards = core.map(function (s) {
-    return '<div class="svc">' + (s.tag === s.name ? '' : '<span class="tag">' + s.tag + '</span>') + '<h3>' + esc(s.name) + '</h3><p>' + s.short + '</p>' +
-      '<a class="more" href="#' + s.id + '" data-go="' + s.id + '">Explore ' + esc(s.name.charAt(0).toLowerCase() + s.name.slice(1)) + '&nbsp;→</a></div>';
-  }).join('');
-  var alsoCards = also.map(function (o) {
-    return '<a href="#' + o.id + '" data-go="' + o.id + '"><span class="tag">' + o.tag + '</span><strong>' + esc(o.name) + '</strong><span>Learn more →</span></a>';
-  }).join('');
-  $id('all-core').innerHTML = coreCards;
-
-  var steps = STEPS.map(function (st, i) {
-    return '<li><span class="n" aria-hidden="true"></span><span class="when">' + st[1] + '</span><strong>' + esc(st[0]) + '</strong><span class="d">' + st[2] + '</span><span class="get">' + st[3] + '</span></li>';
-  }).join('');
-  $id('home-steps').innerHTML = steps;
-  $id('svc-steps').innerHTML = steps;
-
-  // Service pages
-  var PKG = {
-    insights: { title: 'Research and strategy packages', note: 'Research and strategy share the same foundation, so you can start small or combine them. Survey panel costs are passed through at cost.', items: [{"n": "Local Pulse", "t": "Quick test", "p": "$1,250", "b": ["Short survey (10–12 questions)", "Local or niche sampling", "Summary of key findings"], "rec": false, "mo": false, "d": "A short survey to answer one key question"}, {"n": "Core Insights Study", "t": "Segmentation", "p": "$3,500", "b": ["Full survey design (15–25 questions)", "Customer segmentation and data analysis", "Detailed insights report"], "rec": false, "mo": false, "d": "Learn who your customers are and why they buy"}, {"n": "Full Blueprint", "t": "Insights + strategy", "p": "$6,500", "b": ["Complete customer research", "Competitor and local pricing review", "Go-to-market plan: personas, messaging, and channel mix"], "rec": false, "mo": false, "d": "Customer research plus a go-to-market plan"}, {"n": "Strategic Advisory", "t": "Ongoing", "p": "$1,500", "b": ["Ongoing data review and trend tracking", "Bi-weekly strategy check-ins", "Marketing roadmap updates"], "rec": false, "mo": true, "d": "Ongoing strategy check-ins and data review"}] },
-    optimize: { title: 'Digital setup packages', note: 'Every project starts with a free call and a written quote.', items: [{"n": "Audit Sprint", "t": "Find the leaks", "p": "$750", "b": ["Website and conversion review", "GA4 and ad pixel health check", "Local SEO audit and fix list"], "rec": false, "mo": false, "d": "Find what’s costing you leads, with a clear fix list"}, {"n": "Tracking & SEO Setup", "t": "Fix the foundation", "p": "$1,200", "b": ["Tag Manager, GA4, and pixel setup", "Form and phone call tracking", "On-page SEO and speed fixes"], "rec": false, "mo": false, "d": "Track every call and form, and fix SEO basics"}, {"n": "Website Build", "t": "New site", "p": "$2,500", "b": ["Mobile-friendly 3–6 page site", "Conversion-focused copy and design", "Analytics and forms built in"], "rec": false, "mo": false, "d": "A new 3–6 page site built to bring in leads"}, {"n": "Site Care Basic", "t": "Ongoing", "p": "$50", "b": ["Managed hosting, SSL, and backups", "Monthly health check", "Updates as needed at $75/hour"], "rec": false, "mo": true, "d": "Hosting, SSL, backups, and a monthly health check. Updates billed hourly as needed"}, {"n": "Site Care Plus", "t": "Ongoing", "p": "$150", "b": ["Everything in Site Care Basic", "Up to 2 hours of updates each month", "Priority turnaround"], "rec": false, "mo": true, "d": "Everything in Basic, plus up to 2 hours of updates each month"}] },
-    grow: { title: 'Marketing plans', note: 'Monthly management fee. Ad spend is paid directly to the platforms.', items: [{"n": "Starter", "t": "One platform", "p": "$150", "b": ["Google or Meta ads", "Campaign setup and monitoring", "Monthly results snapshot"], "rec": false, "mo": true, "d": "One ad platform, set up and managed"}, {"n": "Growth", "t": "Multi-channel", "p": "$500", "b": ["Google Search plus Meta ads", "Bi-weekly testing and adjustments", "8–12 scheduled social posts a month"], "rec": false, "mo": true, "d": "Google and Meta ads, plus regular social posts"}, {"n": "Scale", "t": "Full funnel", "p": "$1,500", "b": ["Search, paid social, and retargeting", "Ongoing ad and landing page testing", "Full monthly analytics and attribution"], "rec": false, "mo": true, "d": "Full-funnel ads, testing, and reporting"}] }
-  };
-  var PKG_FOR = { 'strategy': 'insights', 'digital-optimization': 'optimize', 'digital-marketing': 'grow' };
-  var PKG_META = { insights: { label: 'Strategy', page: 'strategy' }, optimize: { label: 'Digital setup', page: 'digital-optimization' }, grow: { label: 'Marketing', page: 'digital-marketing' } };
-  function priceNum(p) { return parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0; }
-  function packagesBlock(id) {
-    var g = PKG[PKG_FOR[id]];
-    if (!g) return '';
-    var once = g.items.filter(function (x) { return !x.mo; }), mo = g.items.filter(function (x) { return x.mo; });
-    var lo = function (xs) { return xs.reduce(function (m, x) { return priceNum(x.p) < priceNum(m.p) ? x : m; }); };
-    var cards = [];
-    if (once.length) cards.push('<div class="price-stat"><span>Projects from</span><strong>' + lo(once).p + '</strong></div>');
-    if (mo.length) cards.push('<div class="price-stat"><span>' + (once.length ? 'Ongoing support from' : 'Monthly plans from') + '</span><strong>' + lo(mo).p + '<em>/mo</em></strong></div>');
-    return '<div class="stack svc-sec" style="gap:16px" id="' + id + '-pricing"><h2>Pricing</h2><div class="price-stats">' + cards.join('') +
-      '<div class="price-stat price-cta"><span>Every project starts with a free call and a written quote.</span><a class="more" href="#pricing" data-go="pricing">See all pricing →</a></div></div></div>';
-  }
-  var PRICING = {
-    once: { tab: 'One Time Projects', sub: 'Built once, and yours to keep.', rows: [
-      { n: 'Strategy', p: '$1,250 – $7,000+', d: 'Customer research, pricing, positioning, and a marketing plan you can act on. Most projects run 4–8 weeks.', page: 'strategy', more: 'About strategy' },
-      { n: 'Website and tracking', p: '$750 – $6,000+', d: 'A website audit or a new 3–6 page site, call and form tracking in GA4, and local SEO so customers find you.', page: 'digital-optimization', more: 'About digital setup' },
-      { n: 'Photo or video shoot', pre: 'From', p: '$500', d: 'On-site photos and short clips of your space, team, products, and work, edited and ready to post.' },
-      { n: 'Custom project', p: 'Priced to scope', words: true, d: 'Something specific in mind, like a social profile refresh, a one-off campaign, or a quick fix? We’ll scope it and quote it.' },
-      { n: 'Hourly consulting', p: '$150', u: '/hr', d: 'For one focused question, like an agency proposal, a campaign before launch, or a pricing decision. One-hour minimum.' }
-    ] },
-    monthly: { tab: 'Monthly Support', sub: 'Ongoing help, billed monthly.', rows: [
-      { n: 'Content and posting', pre: 'From', p: '$800', u: '/mo', d: 'Fresh photos, reels, and captions each month, scheduled and posted for you. Final price depends on how much you need.' },
-      { n: 'Ads management', p: '$150 – $2,500+', u: '/mo', d: 'Google, Facebook, and Instagram campaigns aimed at your best customers, with a plain-language monthly report. Ad spend is paid to the platforms directly.', page: 'digital-marketing', more: 'About marketing' },
-      { n: 'Site Care', p: '$50 – $150', u: '/mo', d: 'Hosting, backups, and updates for your website.' },
-      { n: 'Advisory retainer', p: '$1,500 – $3,000', u: '/mo', d: 'A set number of hours each month for check-ins, data review, and a senior second opinion when you need one.' }
-    ] }
-  };
-  var COMBOS = [
-    ['Photo shoot', 'Social profile refresh', '+Social ads'],
-    ['Website', 'Site Care', '+Google Ads'],
-    ['Strategy', 'Advisory retainer']
-  ];
-  function renderPricing() {
-    var el = document.getElementById('pricing-list');
-    if (!el) return;
-    var keys = ['once', 'monthly'];
-    var row = function (r) {
-      return '<div class="pr-row"><div class="pr-name"><h2>' + r.n + '</h2><p>' + r.d + '</p>' +
-        '</div>' +
-        '<div class="pr-price' + (r.words ? ' pr-words' : '') + '">' + (r.pre ? '<small>' + r.pre + '</small>' : '') + '<strong>' + r.p + '</strong>' + (r.u ? '<em>' + r.u + '</em>' : '') + '</div>' +
-        (r.page ? '<a class="more" href="#' + r.page + '" data-go="' + r.page + '">' + r.more + ' →</a>' : '') + '</div>';
-    };
-    el.innerHTML = '<div class="pr-toggle" role="tablist" aria-label="Pricing type">' + keys.map(function (k, i) {
-        return '<button type="button" role="tab" id="pr-tab-' + k + '" aria-controls="pr-panel-' + k + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-pr="' + k + '">' + PRICING[k].tab + '</button>';
-      }).join('') + '</div>' +
-      keys.map(function (k, i) {
-        return '<div class="pr-panel" role="tabpanel" id="pr-panel-' + k + '" aria-labelledby="pr-tab-' + k + '"' + (i ? ' hidden' : '') + '><p class="pr-panel-sub">' + PRICING[k].sub + '</p>' + PRICING[k].rows.map(row).join('') + '</div>';
-      }).join('') +
-      '<div class="pr-combos"><h2>Common combinations</h2><p>Most clients start with a project and add monthly support later. Dashed items are optional.</p>' +
-      COMBOS.map(function (c) {
-        return '<ul class="pr-combo">' + c.map(function (x, j) { return '<li' + (x.charAt(0) === '+' ? ' class="opt"' : '') + '>' + (j ? '<i aria-hidden="true">+</i>' : '') + '<span>' + (x.charAt(0) === '+' ? x.slice(1) + ', optional' : x) + '</span></li>'; }).join('') + '</ul>';
-      }).join('') + '</div>';
-  }
-  renderPricing();
-  (function () {
-    var el = document.getElementById('pricing-list');
-    if (!el) return;
-    var show = function (k, focus) {
-      el.querySelectorAll('[data-pr]').forEach(function (b) {
-        var on = b.getAttribute('data-pr') === k;
-        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
-        document.getElementById('pr-panel-' + b.getAttribute('data-pr')).hidden = !on;
-        if (on && focus) b.focus();
-      });
-    };
-    el.addEventListener('click', function (e) { var b = e.target.closest('[data-pr]'); if (b) show(b.getAttribute('data-pr')); });
-    el.addEventListener('keydown', function (e) {
-      var b = e.target.closest('[data-pr]'); if (!b || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-      e.preventDefault(); show(b.getAttribute('data-pr') === 'once' ? 'monthly' : 'once', true);
-    });
-  })();
-  var WEBSITE_BLOCK =
-    '<div class="stack" style="gap:20px">' +
-      '<div class="stack" style="gap:8px"><h2>Your website: fix it or build it new</h2><p class="lede">Your website is where most customers decide whether to reach out. I start by improving what you have, and build new only when that’s the better investment.</p></div>' +
-      '<div class="web-pair">' +
-        '<div class="web-card"><span class="tag">Website optimization</span><h3>Make your current site work harder</h3>' +
-          '<ul class="checks"><li>Speed and mobile fixes</li><li>Clear calls to action on key pages</li><li>SEO basics so customers can find you</li></ul>' +
-          '<p class="web-best">Best when your site gets visits but too few inquiries.</p></div>' +
-        '<div class="web-card"><span class="tag">Website creation</span><h3>A new site built around your customers</h3>' +
-          '<ul class="checks"><li>Planned around your customer research</li><li>Mobile-first, with easy ways to call or book</li><li>Tracking and training included at launch</li></ul>' +
-          '<p class="web-best">Best when your site is outdated, missing, or holding you back.</p></div>' +
-      '</div>' +
-      '<p class="form-note">Not sure which you need? I’ll tell you honestly during the audit. Often a few targeted fixes are enough.</p>' +
-    '</div>';
-  var ASKING = {
-    'strategy': ['Who are my best customers, really?', 'Where should my marketing dollars go?', 'What makes us different, and how do we say it?', 'Would customers pay more for this?'],
-    'digital-optimization': ['Why isn’t my website bringing in calls?', 'Do I need a new website or just fixes?', 'Where are my leads coming from?', 'Do my website and social pages look like the same business?'],
-    'digital-marketing': ['Should I advertise on Google, Facebook, or Instagram?', 'How much should I spend on ads?', 'Are my ads actually making money?', 'Why aren’t my boosted posts working?']
-  };
-  var QA = [{"key": "segmentation", "tag": "Segmentation", "q": "Who are my most valuable customers?", "a": "A profile of your top customer groups and what each is worth"}, {"key": "drivers", "tag": "Drivers analysis", "q": "Why do they choose me?", "a": "The reasons people buy, ranked by impact"}, {"key": "pricing", "tag": "Pricing research", "q": "What will they pay?", "a": "A recommended price range backed by customer data"}, {"key": "attribution", "tag": "Attribution", "q": "Which channels bring them in?", "a": "Which channels drive sales and what each one costs"}, {"key": "positioning", "tag": "Positioning", "q": "What should my brand stand for?", "a": "A positioning map and the message to lead with"}];
-  var HOW = {
-    'strategy': [
-      ['Survey your customers', 'Weeks 1–3', 'I design and run a survey built around your key business questions.', 'Real answers from real customers.'],
-      ['Analyze the data', 'Weeks 3–5', 'I segment, rank, and test what your customers say.', 'Clear patterns, not guesses.'],
-      ['Present your plan', 'Weeks 6–8', 'I walk you through the findings and a plan you can act on.', 'Who to target, what to say, where to spend.']
-    ],
-    'digital-optimization': [
-      ['Audit', '1–2 weeks', 'I review your website, social pages, ad accounts, and tracking.', 'A ranked list of what to fix.'],
-      ['Fix or build', '2–6 weeks', 'I make the fixes, or build a new site when that’s the better call.', 'A site that turns visits into leads.'],
-      ['Track and hand off', 'Final week', 'I confirm every call and form is tracked and show you how to read it.', 'Leads you can count.']
-    ],
-    'digital-marketing': [
-      ['Plan', 'Week 1', 'I set your audience, budget, and channels using what I know about your customers.', 'Spend aimed at likely buyers.'],
-      ['Launch and test', 'Weeks 2–4', 'I launch your campaigns and test ads, audiences, and offers.', 'Quick learning, less waste.'],
-      ['Report monthly', 'Every month', 'You get a plain-language report on results and what I recommend next.', 'Know what each dollar brings back.']
-    ]
-  };
-  function howBlock(id) {
-    var st = HOW[id]; if (!st) return '';
-    return '<div class="stack svc-sec" style="gap:20px" id="' + id + '-how"><h2>How it works</h2><ol class="steps steps-3">' + st.map(function (x) {
-      return '<li><span class="n" aria-hidden="true"></span><span class="when">' + x[1] + '</span><strong>' + x[0] + '</strong><span class="d">' + x[2] + '</span><span class="get">' + x[3] + '</span></li>';
-    }).join('') + '</ol></div>';
-  }
-  function examplesBlock() {
-    return '<div class="stack" style="gap:20px" id="examples"><div class="ex-head"><div class="stack" style="gap:8px"><h2>Example studies</h2><p class="lede">Each study starts with one business question and ends with an answer you can act on.</p></div>' +
-      '<div class="ex-nav"><button type="button" class="qc-btn ex-btn" data-ex-dir="-1" aria-label="Previous example" disabled>←</button><button type="button" class="qc-btn ex-btn" data-ex-dir="1" aria-label="Next example">→</button></div></div>' +
-      '<div class="ex-track" tabindex="0" aria-label="Example studies, scroll sideways for more">' +
-      QA.map(function (x) {
-        return '<article class="ex-card" id="ex-' + x.key + '">' +
-          '<button type="button" class="ex-open" data-lb="/img/slide-' + x.key + '.webp" data-lb-alt="Example: ' + x.q + '" aria-label="Enlarge example: ' + x.q + '">' +
-          '<img src="/img/slide-' + x.key + '-800.webp" width="800" height="537" loading="lazy" decoding="async" alt=""></button>' +
-          '<div class="ex-card-text"><span class="tag">' + x.tag + '</span><h3>' + x.q + '</h3><p class="ex-get"><span>You get</span>' + x.a + '</p></div></article>';
-      }).join('') + '</div><p class="form-note">Examples are illustrative. Your answers come from your own customers and market.</p></div>';
-  }
-  var REPORT_BLOCK =
-    '<div class="stack" style="gap:20px">' +
-      '<div class="stack" style="gap:8px"><h2>What you see every month</h2><p class="lede">A one-page report in plain language: what you spent, what it brought in, and what I recommend next.</p></div>' +
-      '<div class="report">' +
-        '<div class="report-top"><strong>Monthly results</strong><span class="report-flag">Sample report · numbers for illustration</span></div>' +
-        '<div class="report-kpis">' +
-          '<div><span>Leads</span><strong>48</strong><em class="up">▲ 22% vs. last month</em></div>' +
-          '<div><span>Cost per lead</span><strong>$31</strong><em class="up">▼ 15% vs. last month</em></div>' +
-          '<div><span>Calls from ads</span><strong>19</strong><em class="up">▲ 6 more calls</em></div>' +
-          '<div><span>Ad spend</span><strong>$1,500</strong><em>On budget</em></div>' +
-        '</div>' +
-        '<div class="report-body">' +
-          '<div><h4>Leads by channel</h4><ul class="report-bars">' +
-            '<li><span>Google Search</span><b style="width:100%"></b><em>26</em></li>' +
-            '<li><span>Meta ads</span><b style="width:54%"></b><em>14</em></li>' +
-            '<li><span>Instagram</span><b style="width:31%"></b><em>8</em></li>' +
-          '</ul></div>' +
-          '<div><h4>Next month, I recommend</h4><ul class="checks"><li>Move $200 from Instagram to Google Search</li><li>Test a new offer headline on Meta</li><li>Add call tracking to the booking page</li></ul></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  var PROOF_LABEL = { 'strategy': 'Examples', 'digital-optimization': 'Fix or build', 'digital-marketing': 'Sample report' };
-  function proofBlock(id) {
-    var html = id === 'strategy' ? examplesBlock() : id === 'digital-optimization' ? WEBSITE_BLOCK : id === 'digital-marketing' ? REPORT_BLOCK : '';
-    return html ? '<div class="svc-sec" id="' + id + '-proof">' + html + '</div>' : '';
-  }
-  function jumpNav(id) {
-    var items = [['how', 'How it works'], ['proof', PROOF_LABEL[id]], ['pricing', 'Pricing'], ['faq', 'Questions']];
-    return '<nav class="jump" aria-label="On this page"><span>Jump to</span>' + items.filter(function (x) { return x[1]; }).map(function (x) {
-      return '<a href="#' + id + '" data-scroll="' + id + '-' + x[0] + '"' + (x[0] === 'pricing' ? ' class="jump-key"' : '') + '>' + x[1] + '</a>';
-    }).join('') + '</nav>';
-  }
-  SERVICES.forEach(function (s) {
-    var pool = SERVICES.filter(function (o) { return o.id !== s.id && !!o.core === !!s.core; })
-      .concat(SERVICES.filter(function (o) { return !!o.core !== !!s.core; })).slice(0, 3);
-    var others = pool.map(function (o) {
-      return '<a href="#' + o.id + '" data-go="' + o.id + '"><span class="tag">' + o.tag + '</span><strong>' + esc(o.name) + '</strong><span>Learn more →</span></a>';
-    }).join('');
-    $id(s.id).innerHTML =
-      '<div class="wrap stack" style="gap:44px">' +
-        '<div class="svc-top">' +
-          '<div class="stack">' +
-            '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span>/</span><a href="#services" data-go="services">Services</a><span>/</span><span>' + esc(s.name) + '</span></nav>' +
-            '<span class="tag">' + (s.tag === s.name ? s.tag : s.tag + ' · ' + esc(s.name)) + '</span>' +
-            '<h1>' + s.headline + '</h1>' +
-            '<p class="lede">' + s.intro + '</p>' +
-            jumpNav(s.id) +
-          '</div>' +
-          '<aside class="talk-card">' +
-            '<p class="talk-line"><span class="nw">Not sure where to start?</span> <span class="nw">Free 20-minute call.</span></p><p class="talk-sub">No pressure, just an honest assessment.</p>' +
-            '<a class="btn btn-primary talk-btn" href="#contact" data-go="contact">Let’s Talk Right Now</a>' +
-          '</aside>' +
-        '</div>' +
-        '<div class="fit-pair">' +
-          '<div class="fit-ask"><h4>Sound familiar?</h4><ul class="fit-quotes">' + (ASKING[s.id] || []).map(function (x) { return '<li>“' + x + '”</li>'; }).join('') + '</ul>' +
-            '<h4 class="fit-h">You’re a good fit if</h4><ul class="fit-list">' + s.fit.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
-          '<div class="fit-get"><h4>Examples of what you’ll get</h4><ul class="checks">' + s.get.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
-        '</div>' +
-        howBlock(s.id) +
-        proofBlock(s.id) +
-        packagesBlock(s.id) +
-        '<div class="stack svc-sec" style="gap:16px" id="' + s.id + '-faq"><h2>Common questions</h2><div class="faq">' +
-          s.faq.slice(0, 4).map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('') +
-        '</div></div>' +
-        '<p class="paired">Often paired with ' + SERVICES.filter(function (o) { return o.core && o.id !== s.id; }).map(function (o) { return '<a href="#' + o.id + '" data-go="' + o.id + '">' + esc(o.name) + '</a>'; }).join(' and ') + '.</p>' +
-      '</div>';
-  });
-
-  // Work cards
-  var caseTypes = [['Strategy'], ['Digital setup'], ['Marketing']];
-  document.querySelectorAll('[data-cases]').forEach(function (el) {
-    el.innerHTML = caseTypes.map(function (c) {
-      return '<article class="case"><div class="thumb">Screenshot</div><span class="label">' + c[0] + '</span>' +
-        '<h3><span class="ph">Client or project name</span></h3><p><span class="ph">One line on the problem, what you did, and the result.</span></p></article>';
-    }).join('');
-  });
-
-  // Contact blocks (home + page), unique ids per instance
-  document.querySelectorAll('[data-contact]').forEach(function (el) {
-    var p = el.getAttribute('data-contact');
-    var isHome = p === 'home';
-    el.innerHTML =
-      '<div class="stack">' +
-        (isHome ? '<span class="label">Contact</span>' : '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home" data-go="home">Home</a><span>/</span><span>Contact</span></nav>') +
-        (isHome ? '<h2>Let’s talk.</h2>' : '<h1>Let’s talk.</h1>') +
-        '<p class="lede">Call, email, or send a short note. I personally reply to every message, usually within a day.</p>' +
-        '<div class="direct">' +
-          '<div class="direct-row"><div><div class="v" id="' + p + '-phone" data-copy-value="(424) 253-5313"><a href="tel:+14242535313">Call Me Today</a></div></div><button class="copy" data-copy="' + p + '-phone" type="button">Copy</button></div>' +
-          (isHome ? '<div class="direct-row"><div><div class="v" id="' + p + '-email" data-copy-value="jason@greatfoldgroup.com"><a href="mailto:jason@greatfoldgroup.com">Email me today!</a></div></div><button class="copy" data-copy="' + p + '-email" type="button">Copy</button></div>' : '') +
-        '</div>' +
-        /*gfg-social*/'<div class="contact-social"><h2>Connect with us</h2><div class="social"><a href="https://www.facebook.com/profile.php?id=61596285054375" target="_blank" rel="noopener" data-social="facebook" aria-label="Great Fold Group on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M15.2 7.6h-1.7a2.4 2.4 0 0 0-2.4 2.4V22M8.7 13h6"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/greatfoldgroup/" target="_blank" rel="noopener" data-social="instagram" aria-label="Great Fold Group on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg><span>Instagram</span></a></div></div>' +/*/gfg-social*/
-      '</div>' +
-      '<form class="inquiry" novalidate data-form="' + p + '" name="contact" method="POST">' +
-        '<input type="hidden" name="source" value="' + (isHome ? 'Home page' : 'Contact page') + '">' +
-        '<p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>' +
-        '<h3>Send a message</h3>' +
-        '<div class="row2">' +
-          '<div class="field"><label for="' + p + '-name">Name</label><input id="' + p + '-name" name="name" autocomplete="name" required></div>' +
-          '<div class="field"><label for="' + p + '-mail">Email</label><input id="' + p + '-mail" name="email" type="email" autocomplete="email" required></div>' +
-        '</div>' +
-        '<div class="row2">' +
-          '<div class="field"><label for="' + p + '-tel">Phone <span class="opt">(optional)</span></label><input id="' + p + '-tel" name="phone" type="tel" autocomplete="tel"></div>' +
-          '<div class="field"><label for="' + p + '-topic">I need help with</label><select id="' + p + '-topic" name="topic">' +
-            '<option>Strategy and customer research</option><option>Digital setup: website, tracking, or Site Care</option><option>Marketing: ads and content</option><option>Not sure yet</option>' +
-          '</select></div>' +
-        '</div>' +
-        '<div class="field"><label for="' + p + '-msg">Message</label><textarea id="' + p + '-msg" name="message" placeholder="A sentence or two about your business and what you’d like to fix."></textarea></div>' +
-        '<p class="err" hidden></p>' +
-        '<div><button class="btn btn-primary" type="submit">Send message</button></div>' +
-        '<p class="form-note">I only use your details to reply to you.</p>' +
-        '<div class="sent" hidden>Thanks! Your message is on its way. I personally reply to every message, usually within a day.</div>' +
-      '</form>';
-  });
-
-
-  // Question carousel
-  (function () {
-    var root = document.getElementById('qc');
-    if (!root) return;
-    var slides = Array.prototype.slice.call(root.querySelectorAll('.qc-slide'));
-    var dotsEl = document.getElementById('qc-dots');
-    var countEl = document.getElementById('qc-count');
-    var live = document.getElementById('qc-slides');
-    var tags = slides.map(function (s) { return s.querySelector('.tag').textContent; });
-    var i = 0, timer = null, stopped = false;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    dotsEl.innerHTML = slides.map(function (_, n) {
-      return '<button type="button" class="qc-dot" data-n="' + n + '" aria-label="Show ' + tags[n] + '"></button>';
-    }).join('');
-    var dots = dotsEl.querySelectorAll('.qc-dot');
-    function go(n) {
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-      countEl.textContent = (i + 1) + ' of ' + slides.length;
-    }
-    function start() { if (stopped || reduce || timer) return; timer = setInterval(function () { go(i + 1); }, 6000); }
-    function pause() { clearInterval(timer); timer = null; }
-    function userGo(n) { stopped = true; pause(); live.setAttribute('aria-live', 'polite'); go(n); }
-    document.getElementById('qc-prev').addEventListener('click', function () { userGo(i - 1); });
-    document.getElementById('qc-next').addEventListener('click', function () { userGo(i + 1); });
-    dotsEl.addEventListener('click', function (e) { var d = e.target.closest('.qc-dot'); if (d) userGo(+d.getAttribute('data-n')); });
-    root.addEventListener('mouseenter', pause);
-    root.addEventListener('mouseleave', start);
-    root.addEventListener('focusin', pause);
-    root.addEventListener('focusout', start);
-    root.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { userGo(i + 1); } else if (e.key === 'ArrowLeft') { userGo(i - 1); }
-    });
-    var x0 = null;
-    live.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    live.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) userGo(dx < 0 ? i + 1 : i - 1);
-    });
-    window.gfgShowSlide = function (n) { userGo(n); };
-    go(0); start();
-  })();
-
-
-  // Start-here picks: jump to the home contact form with the topic filled in
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.pick');
-    if (!b) return;
-    var sel = document.getElementById('home-topic');
-    var msg = document.getElementById('home-msg');
-    if (sel) sel.value = b.getAttribute('data-topic');
-    if (msg && !msg.value.trim()) msg.value = b.getAttribute('data-msg');
-    var target = document.getElementById('home-contact');
-    var form = target.querySelector('form');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    form.classList.add('picked');
-    setTimeout(function () { var n = document.getElementById('home-name'); if (n) n.focus({ preventScroll: true }); }, reduce ? 0 : 500);
-    setTimeout(function () { form.classList.remove('picked'); }, 1800);
-  });
-
-  // Links from service pages to a carousel slide
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-slide]');
-    if (!a) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (window.GFG_PAGE !== 'home') { location.href = '/#slide-' + a.getAttribute('data-slide'); return; }
-    show('home', false);
-    if (window.gfgShowSlide) window.gfgShowSlide(+a.getAttribute('data-slide'));
-    var qc = document.getElementById('qc');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    qc.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  }, true);
-
-  // Example studies carousel
-  (function () {
-    var track = document.querySelector('.ex-track');
-    if (!track) return;
-    var wrap = track.closest('#examples');
-    var prev = wrap.querySelector('[data-ex-dir="-1"]'), next = wrap.querySelector('[data-ex-dir="1"]');
-    function step() { var c = track.querySelector('.ex-card'); return c ? c.getBoundingClientRect().width + 16 : track.clientWidth * 0.8; }
-    function update() { var max = track.scrollWidth - track.clientWidth - 2; prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max; }
-    wrap.addEventListener('click', function (e) { var b = e.target.closest('[data-ex-dir]'); if (b) track.scrollBy({ left: step() * +b.getAttribute('data-ex-dir') }); });
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', update);
-    setTimeout(update, 50);
-  })();
-
-  // In-page jump links on service pages
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-scroll]');
-    if (!a) return;
-    e.preventDefault();
-    var t = document.getElementById(a.getAttribute('data-scroll'));
-    if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  });
-
-  // Lightbox for example studies
-  (function () {
-    var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), last = null;
-    function close() { lb.hidden = true; img.removeAttribute('src'); if (last) last.focus(); }
-    document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lb]');
-      if (t) { last = t; img.src = t.getAttribute('data-lb'); img.alt = t.getAttribute('data-lb-alt') || ''; lb.hidden = false; document.getElementById('lb-close').focus(); return; }
-      if (!lb.hidden && (e.target === lb || e.target.closest('#lb-close'))) close();
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
-  })();
-
-  // Routing
-  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
-  var ids = views.map(function (v) { return v.id; });
-  var serviceIds = SERVICES.map(function (s) { return s.id; });
-  var navLinks = document.querySelectorAll('nav.main > a[data-go]');
-  var nav = document.getElementById('main-nav');
-  var menuBtn = document.getElementById('menu-btn');
-  var cta = document.getElementById('cta-band');
-
-  var ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
-  function show(id, scroll) {
-    if (ALIAS[id]) id = ALIAS[id];
-    if (ids.indexOf(id) === -1) id = 'home';
-    views.forEach(function (v) { v.hidden = v.id !== id; });
-    var navKey = serviceIds.indexOf(id) > -1 ? 'services' : id;
-    navLinks.forEach(function (a) {
-      if (a.getAttribute('data-go') === navKey) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    cta.hidden = (id === 'home' || id === 'contact');
-    nav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    if (scroll) window.scrollTo(0, 0);
-  }
-
-  document.addEventListener('click', function (e) {
-    var j = e.target.closest('[data-jump]');
-    if (j) {
-      if (window.GFG_PAGE !== 'home') return;
-      e.preventDefault();
-      show('home', false);
-      var t = document.getElementById(j.getAttribute('data-jump'));
-      if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      return;
-    }
-    var a = e.target.closest('[data-go]');
-    if (!a) return;
-    var id = a.getAttribute('data-go');
-    if ((ALIAS[id] || id) !== window.GFG_PAGE) return;
-    e.preventDefault();
-    show(id, true);
-    var anc = a.getAttribute('data-anchor');
-    if (anc) { var t = document.getElementById(anc); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30); }
-  });
-  var h0 = location.hash.slice(1);
-  if (h0 && h0 !== 'home' && window.GFG_PAGE === 'home' && GFG_SLUG[ALIAS[h0] || h0]) location.replace(gfgPath(h0) + location.search);
-  show(window.GFG_PAGE, false);
-  document.querySelectorAll('a[data-go]').forEach(function (a) {
-    var anc = a.getAttribute('data-anchor');
-    a.setAttribute('href', gfgPath(a.getAttribute('data-go')) + (anc ? '#' + anc : ''));
-  });
-  if (window.GFG_PAGE !== 'home') document.querySelectorAll('a[data-jump]').forEach(function (a) { a.setAttribute('href', '/#' + a.getAttribute('data-jump')); });
-  var m0 = /^slide-(\d+)$/.exec(h0);
-  if (m0 && window.gfgShowSlide) { window.gfgShowSlide(+m0[1]); setTimeout(function () { var q = document.getElementById('qc'); if (q) q.scrollIntoView({ block: 'center' }); }, 60); }
-  else if (h0) setTimeout(function () { var t0 = document.getElementById(h0); if (t0) t0.scrollIntoView({ block: 'start' }); }, 60);
-
-
-  menuBtn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  // Copy buttons
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-copy]');
-    if (!btn) return;
-    var el = document.getElementById(btn.getAttribute('data-copy'));
-    var text = el.getAttribute('data-copy-value') || el.textContent.trim();
-    function reset() { setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
-    function fallback() {
-      var r = document.createRange(); r.selectNodeContents(el);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selected'; reset();
-    }
-    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; reset(); }, fallback); }
-    catch (err) { fallback(); }
-  });
-
-  // Forms: messages go to a Google Apps Script web app, which saves them to a
-  // Google Sheet and emails jason@greatfoldgroup.com.
-  var GFG_FORM_URL = 'https://script.google.com/macros/s/AKfycbxhez0U1k-nYSkt8p4gxcAGwDFC9nkx-QjkPmGhOuSWjOnx6B_hO8-4FraDyg-vMXLhWA/exec'; // Paste the Apps Script web app URL (ends in /exec) here
-  var pageStart = Date.now();
-  document.querySelectorAll('form[data-form]').forEach(function (form) {
-    var errEl = form.querySelector('.err');
-    var sentEl = form.querySelector('.sent');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var problems = [];
-      if (!name) problems.push('your name');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email address');
-      if (problems.length) {
-        errEl.textContent = 'Please add ' + problems.join(' and ') + ' so I can reply.';
-        errEl.hidden = false; sentEl.hidden = true; return;
-      }
-      errEl.hidden = true;
-      // On the live site the form sends for real; in this preview it only confirms.
-      var live = /greatfoldgroup\.com$|netlify\.app$|pages\.dev$/.test(location.hostname);
-      if (!live || !GFG_FORM_URL) { sentEl.textContent = 'Preview only: this draft doesn’t send messages. On the live site, this form will deliver to your inbox.'; sentEl.hidden = false; return; }
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; btn.textContent = 'Sending…';
-      var data = new URLSearchParams(new FormData(form));
-      data.set('elapsed', String(Date.now() - pageStart));
-      // Google doesn't let the page read its reply, so a network error is the only failure we can see.
-      fetch(GFG_FORM_URL, { method: 'POST', mode: 'no-cors', body: data })
-        .then(function () {
-          form.reset(); sentEl.hidden = false;
-          window.dataLayer && window.dataLayer.push({ event: 'generate_lead', form_source: form.getAttribute('data-form') });
-        })
-        .catch(function () {
-          errEl.innerHTML = 'Sorry, that didn’t go through. Please email <a href="mailto:jason@greatfoldgroup.com">jason@greatfoldgroup.com</a> or call (424) 253-5313.';
-          errEl.hidden = false;
-        })
-        .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
-    });
-  });
-
-  // Privacy choices on the privacy page
-  (function () {
-    var st = document.getElementById('choice-status'), b = document.getElementById('choice-btn');
-    if (!st || !window.gfgPrivacy) return;
-    var p = window.gfgPrivacy;
-    if (p.gpc) { st.textContent = 'Your browser is sending a Global Privacy Control signal, so you’re already opted out on this browser.'; return; }
-    st.textContent = p.optedOut ? 'You’re opted out of sale or sharing on this browser.' : 'You haven’t opted out on this browser.';
-    b.textContent = p.optedOut ? 'Opt back in' : 'Opt out of sale or sharing';
-    b.hidden = false;
-    b.addEventListener('click', function () { p.set(!p.optedOut); });
-  })();
-
-  /*gfg-social*/
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-social]');
-    if (a && window.dataLayer) window.dataLayer.push({ event: 'social_click', social_network: a.getAttribute('data-social'), link_url: a.href });
-  });
-  /*/gfg-social*/
-  // Phone and email clicks, for conversion tracking in Tag Manager
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-    if (a && window.dataLayer) window.dataLayer.push({ event: a.href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click' });
-  });
-})();
-</script>
-
-
-
-<!--gfg-mcta--><div class="mcta" id="mcta" role="region" aria-label="Contact us"><a class="btn mcta-call" href="tel:+14242535313" data-mcta="call" aria-label="Call (424) 253-5313"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a><a class="btn btn-primary" href="/contact/" data-mcta="book">Book a free call</a></div><script id="gfg-mcta-js">
-(function () {
-  var bar = document.getElementById('mcta'); if (!bar) return;
-  document.body.classList.add('has-mcta');
-  // Slide the bar away while someone is typing, so it never covers the keyboard or the field.
-  var typing = function (el) { return el && el.matches && el.matches('input, textarea, select'); };
-  document.addEventListener('focusin', function (e) { if (typing(e.target)) bar.classList.add('is-off'); });
-  document.addEventListener('focusout', function () { setTimeout(function () { if (!typing(document.activeElement)) bar.classList.remove('is-off'); }, 50); });
-  bar.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-mcta]');
-    if (a && window.dataLayer) window.dataLayer.push({ event: 'sticky_cta_click', cta: a.getAttribute('data-mcta') });
-  });
-})();
-</script><!--/gfg-mcta-->
-</body></html>
+.hs-cap strong, .pf-cap, #pf-cap { display: none !important; }
+.hs-cap span { margin-top: 0; font-size: 0.95rem; }

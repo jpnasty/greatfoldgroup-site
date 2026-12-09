@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { content } from '../lib/content.mjs';
+---
+<Base page="pricing">
+<Fragment slot="meta">
+<title>Pricing | Great Fold Group</title>
+<meta name="description" content="Price ranges for customer research and strategy, websites and tracking, ads management, content, and hourly or retainer consulting. Every project starts with a free 20-minute call.">
+<link rel="canonical" href="https://greatfoldgroup.com/pricing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Fold Group">
+<meta property="og:title" content="Pricing | Great Fold Group">
+<meta property="og:description" content="Price ranges for customer research and strategy, websites and tracking, ads management, content, and hourly or retainer consulting. Every project starts with a free 20-minute call.">
+<meta property="og:url" content="https://greatfoldgroup.com/pricing/">
+<meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" id="ld-main">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://greatfoldgroup.com/#business", "name": "Great Fold Group", "legalName": "Great Fold Group LLC", "url": "https://greatfoldgroup.com/", "logo": "https://greatfoldgroup.com/icon-512.png", "image": "https://greatfoldgroup.com/og-image.png", "description": "Consumer research, marketing strategy, websites and tracking, and ads management for small businesses.", "telephone": "+1-424-253-5313", "email": "jason@greatfoldgroup.com", "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Los Angeles"}, {"@type": "Country", "name": "United States"}], "priceRange": "$$", "founder": {"@type": "Person", "@id": "https://greatfoldgroup.com/about/#jason", "name": "Jason Parnass"}, "knowsAbout": ["Consumer research", "Customer segmentation", "Pricing research", "Marketing strategy", "Conversion tracking", "Google Ads", "Meta ads"], "sameAs": ["https://www.facebook.com/profile.php?id=61596285054375", "https://www.instagram.com/greatfoldgroup/"]}</script>
+</Fragment>
+  <section class="view" id="pricing" data-view="">
+    <div class="wrap page-top">
+      <div class="stack">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-go="home">Home</a><span>/</span><span>Pricing</span></nav>
+        <h1>Pricing</h1>
+        <p class="lede">Whether you need help with one specific project or ongoing monthly support, we’ll find the right fit. Every engagement begins with a free call and a written quote, with no surprises.</p>
+      </div>
+    </div>
+    <div class="band" style="padding-top:24px">
+      <div class="wrap stack" style="gap:20px">
+        <div id="pricing-list" class="pr-list"><Fragment set:html={content['pricing-list']} /></div>
+        <ul class="pr-notes">
+          <li>Don’t see what you need? Just ask. These are our most common requests, not a complete list.</li>
+          <li>Final pricing depends on scope. Larger projects are quoted to fit your goals and budget.</li>
+          <li>Survey panel costs are passed through at cost.</li>
+          <li>Ad spend is paid directly to the ad platforms, separate from management fees.</li>
+        </ul>
+        <div class="steps-cta"><a class="btn btn-primary" href="/contact/" data-go="contact">Let’s Talk Today</a><span>Not sure what you need? A free 20-minute call will point you in the right direction.</span></div>
+      </div>
+    </div>
+  </section>
+</Base>

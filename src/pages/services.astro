@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { content } from '../lib/content.mjs';
+---
+<Base page="services">
+<Fragment slot="meta">
+<title>Marketing Services for Small Businesses | Great Fold Group</title>
+<meta name="description" content="Strategy, digital setup, and marketing for small businesses: customer research and planning, websites and tracking, and Google and social ads.">
+<link rel="canonical" href="https://greatfoldgroup.com/services/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Great Fold Group">
+<meta property="og:title" content="Marketing Services for Small Businesses | Great Fold Group">
+<meta property="og:description" content="Strategy, digital setup, and marketing for small businesses: customer research and planning, websites and tracking, and Google and social ads.">
+<meta property="og:url" content="https://greatfoldgroup.com/services/">
+<meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" id="ld-main">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://greatfoldgroup.com/#business", "name": "Great Fold Group", "legalName": "Great Fold Group LLC", "url": "https://greatfoldgroup.com/", "logo": "https://greatfoldgroup.com/icon-512.png", "image": "https://greatfoldgroup.com/og-image.png", "description": "Consumer research, marketing strategy, websites and tracking, and ads management for small businesses.", "telephone": "+1-424-253-5313", "email": "jason@greatfoldgroup.com", "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Los Angeles"}, {"@type": "Country", "name": "United States"}], "priceRange": "$$", "founder": {"@type": "Person", "@id": "https://greatfoldgroup.com/about/#jason", "name": "Jason Parnass"}, "knowsAbout": ["Consumer research", "Customer segmentation", "Pricing research", "Marketing strategy", "Conversion tracking", "Google Ads", "Meta ads"], "sameAs": ["https://www.facebook.com/profile.php?id=61596285054375", "https://www.instagram.com/greatfoldgroup/"]}</script>
+</Fragment>
+  <section class="view" id="services" data-view="">
+    <div class="wrap page-top">
+      <div class="stack">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-go="home">Home</a><span>/</span><span>Services</span></nav>
+        <h1>Strategy. Digital setup. Marketing.</h1>
+        <p class="lede">Big-brand research and strategy, sized for small business. Start with one service or combine them. Each one builds on the one before it.</p>
+      </div>
+    </div>
+    <div class="band tint" style="padding-top:40px">
+      <div class="wrap">
+        <div class="core-grid" id="all-core"><Fragment set:html={content['all-core']} /></div>
+        
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap">
+        <div class="sec-head"><div class="stack"><h2>How we work together</h2><p class="lede">Talk. Plan. Do. Review.</p></div></div>
+        <ol class="steps" id="svc-steps"><Fragment set:html={content['svc-steps']} /></ol>
+        <div class="steps-cta"><a class="btn btn-primary" href="/contact/" data-go="contact">Let’s Talk Today</a><span>Step 1 is free. No pressure, no commitment.</span></div>
+      </div>
+    </div>
+  </section>
+</Base>
