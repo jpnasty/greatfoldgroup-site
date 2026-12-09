@@ -2,43 +2,41 @@ function build() {
 // Site content for the service pages, pricing table, process steps and contact form.
 // Edit the data here; pages pick it up at build time.
   var SERVICES = [
-    { id: 'strategy', core: true, tag: 'Strategy', name: 'Strategy',
-      short: 'Customer research and a marketing plan: who to target, what to say, and where to spend.',
-      headline: 'Know who to win, and how to win them.',
-      intro: 'We start with research on your real customers, then turn what we learn into a plan you can follow: who to target, what to say, and where to spend. It’s the same approach big brands rely on, sized for your specific budget.',
-      get: ['Custom customer and market surveys', 'Customer segmentation and pricing research', 'Brand positioning and messaging', 'A marketing plan with priorities, budget, and timeline', 'KPIs and a measurement plan', 'Hourly consulting or a monthly advisory retainer when you need a senior second opinion'],
-      fit: ['You’re not sure who your best customers are', 'You’re spending on marketing but can’t tell what’s working', 'You face a big decision on pricing, a new product, or a new market', 'You want senior marketing expertise without a full-time hire'],
-      price: 'Studies start at $1,250', priceNote: 'Insights + strategy from $6,500. Advisory retainers from $1,500/month.',
+    { id: 'strategy', core: true, tag: 'Step 1', name: 'Understand',
+      short: 'Research on your customers, competitors, menu, and prices, from a quick snapshot to a full study.',
+      headline: 'Know your customers before you spend a dollar.',
+      intro: 'Big brands don’t guess. They study their customers and competitors first, then decide. We bring that same research to small businesses, starting with a quick snapshot of where you stand and building up to a full customer study when you’re ready.',
+      get: ['A scorecard of how you compare with 3–5 nearby competitors', 'Your top 3 opportunities, in plain language', 'A customer survey built around your biggest question', 'Customer segments: who buys, why, and what they’re worth', 'Pricing research that shows what customers will pay', 'A clear report you can read in minutes'],
+      fit: ['You’re not sure who your best customers are', 'You don’t know how you stack up against nearby competitors', 'You face a big decision on pricing, your menu, or a new location', 'You want facts before you spend more on marketing'],
       faq: [
-        ['Do I need research before a strategy?', 'Not always. If you already have good customer data, we can start from it. If you don’t, a short study is the fastest way to stop guessing, and the plan is only as good as what it’s built on.'],
-        ['Can I book you by the hour?', 'Yes. Hourly consulting works well for a focused question, like reviewing an agency proposal or a campaign before it launches. For regular support, the Strategic Advisory Retainer starts at $1,500 per month.'],
-        ['Do you replace my marketing team or agency?', 'No. We work alongside them, or help you decide what to keep, change, or bring in-house.'],
-        ['Do you use AI?', 'Yes, and it’s part of how we keep big-brand research affordable. AI helps us draft surveys, process data, and spot patterns faster. Every question, finding, and recommendation is designed, checked, and delivered by a person, not a machine. Your data stays private and is never used to train AI models.']
+        ['Which tier should I start with?', 'Most owners start with a Snapshot. It shows where you stand today for $500. A Pulse survey answers one key question next month, and a Deep Dive maps your customers for the year ahead. Each tier builds on the one before it.'],
+        ['How do you reach my customers?', 'We survey your own customers by email, text, QR codes, or in person. For a Deep Dive we can also add a survey panel, and panel costs are passed through at cost.'],
+        ['Do I need research before anything else?', 'Not always. You can start with Plan or Grow. But research is the fastest way to stop guessing, and every step after it works better with it.'],
+        ['Do you use AI?', 'Yes, and it’s part of how we keep big-brand research affordable. AI helps us draft surveys, process data, and spot patterns faster. Every question, finding, and recommendation is checked and delivered by a person. Your data stays private and is never used to train AI models.']
       ] },
-    { id: 'digital-optimization', core: true, tag: 'Digital setup', name: 'Digital setup',
-      short: 'Websites, site care, and tracking so every lead counts.',
-      headline: 'Get your website and tracking ready to win customers.',
-      intro: 'Before you spend more on ads, we make sure what you already have works. We audit your website, social media, and ad accounts, connect your tools so every lead is tracked, and fix what’s holding you back, up to building a new site when that’s the better call. Then we can host it and keep it updated for you.',
-      get: ['An audit of your website, social pages, and ad accounts, with a plain-language report', 'Tracking for every call, form, and sale', 'Website and social fixes for speed, mobile, and a consistent look', 'A new website when a rebuild makes sense', 'Hosting, backups, and monthly updates with Site Care'],
-      fit: ['Your website gets visits but few inquiries', 'You don’t know where your leads come from', 'Your website and social pages don’t match', 'You’re about to spend more on ads'],
-      price: 'Audits start at $750', priceNote: 'New websites from $2,500. Site Care from $50/month.',
+    { id: 'digital-optimization', core: true, tag: 'Step 2', name: 'Plan',
+      short: 'Social and website audits, a brand refresh, and a clear plan for where to spend.',
+      headline: 'Turn what you know into a plan that fits your budget.',
+      intro: 'Before you spend more, we check what you already have. We audit your social pages and website, make sure your business looks the same everywhere customers find you, and turn it all into a plan you can follow: who to target, what to say, and where to spend.',
+      get: ['A social media audit of Instagram, Facebook, and Google', 'A website audit for speed, search, tracking, and mobile', 'A check that your name, hours, logo, and photos match everywhere', 'A refreshed logo, colors, and fonts when your look needs it', 'A go-to-market plan with priorities, budget, and timeline', 'Hourly consulting or a monthly advisory retainer'],
+      fit: ['Your website gets visits but few calls', 'Your website, Google, Yelp, and Instagram don’t look like the same business', 'You’re spending on marketing without a plan', 'You want a senior second opinion without a full-time hire'],
       faq: [
-        ['Why optimize before running ads?', 'Ads send people to your website and social pages. If those don’t turn visitors into customers, or tracking is broken, you pay for clicks you can’t convert or measure.'],
-        ['Do I need a new website?', 'Often not. Targeted fixes are faster and cheaper, and we’ll tell you if a rebuild makes more sense.'],
-        ['Which platforms do you work with?', 'Most of them, including WordPress, Squarespace, Wix, Shopify, and custom sites, plus the major social and ad platforms.'],
-        ['Can you host and update my site?', 'Yes. Site Care Basic is $50 per month for hosting, SSL, backups, and a monthly health check, with updates billed at $75 an hour when you need them. Site Care Plus is $150 per month and adds up to 2 hours of updates each month.']
+        ['What’s in the audit bundle?', 'Both audits, social and website, plus a consistency check of your name, hours, logo, and photos across Google, Yelp, your website, and Instagram. It’s $650, a little less than buying them separately.'],
+        ['Do I need a new logo?', 'Not always. A brand refresh can be as simple as tightening your colors and fonts. When a new logo makes sense, we design it with you and hand over a one-page guide.'],
+        ['Do I need to give you my passwords?', 'No. You add us as an admin on your website, Google, and Meta accounts, and you can remove us at any time. Your accounts and data stay yours.'],
+        ['Can I book you by the hour?', 'Yes. Hourly consulting is $150 an hour and works well for a focused question, like an agency proposal or a pricing decision. For regular support, the advisory retainer starts at $1,500 a month.']
       ] },
-    { id: 'digital-marketing', core: true, tag: 'Marketing', name: 'Marketing',
-      short: 'Google and social ads plus content creation, measured monthly.',
-      headline: 'Bring in new customers with ads you can measure.',
-      intro: 'With your foundation in place, we plan, launch, and manage campaigns on Google and social platforms, aimed at the customers your research says matter most. You see what each dollar brings back, in plain language.',
-      get: ['Google Ads setup and management', 'Social ads on Facebook, Instagram, and other platforms', 'Content creation: social posts, ad creative, and copy', 'An ongoing social media content plan', 'Audience targeting based on customer research', 'A monthly results report in plain language'],
-      fit: ['You need more leads or sales', 'You’re boosting posts without a plan', 'You can’t tell which ads pay off'],
-      price: 'Management starts at $150/month', priceNote: 'Ad spend is paid directly to the platforms.',
+    { id: 'digital-marketing', core: true, tag: 'Step 3', name: 'Grow',
+      short: 'Websites, photos, content, and Google, Meta, and TikTok ads, priced for owners who can’t do it all.',
+      headline: 'Bring in new customers, and know where each one came from.',
+      intro: 'Most owners don’t have the time, budget, or experience to wear every marketing hat. We handle the hands-on work: a website that brings in calls, photos and posts that look like your business, and ads aimed at the customers who matter most. Tracking comes free, so no customer gets lost.',
+      get: ['A starter website (1–3 pages) or a full site, built for phones', 'Site Care: hosting, backups, and updates, monthly or yearly', 'On-site photo shoots of your space, team, and products', 'Monthly posts and photos, scheduled for you', 'Google, Meta, and TikTok ads with a monthly report', 'Free tracking of every call, form, and booking'],
+      fit: ['Your website is outdated, missing, or not bringing in calls', 'You need fresh photos and posts but don’t have the time', 'You’re boosting posts without a plan', 'You can’t tell which ads pay off'],
       faq: [
-        ['Who pays for the ads?', 'You pay the ad platforms directly for ad spend. Our fee covers planning and management.'],
-        ['Which platforms should I use?', 'It depends on where your customers spend their time. Research and early test results decide where the budget goes.'],
-        ['Do I need my digital setup done first?', 'Not always, but we check. If your website or tracking would waste ad spend, we’ll tell you before launching campaigns.']
+        ['Who owns my website and domain?', 'You do. Your domain is registered in your name and you pay the registrar directly. If you ever leave, your site and data go with you.'],
+        ['What does tracking include?', 'Google Analytics, click-to-call and form alerts, booking alerts, Google and Meta tags, and tagged social links. It’s free with any website or ads plan, and every Grow project gets a free 30-day check-in.'],
+        ['Who pays for the ads?', 'You pay the ad platforms directly for ad spend. Our fee covers planning, management, and the monthly report.'],
+        ['Can you host and update my site?', 'Yes. Site Care Basic is $50 a month or $500 a year for hosting, backups, and a monthly health check. Site Care Plus is $150 a month or $1,500 a year and adds up to 2 hours of updates each month with priority turnaround.']
       ] },
   ];
   var STEPS = [
@@ -49,7 +47,7 @@ function build() {
   ];
 
   function esc(s) { return s.replace(/&/g, '&amp;'); }
-  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/strategy/", "digital-optimization": "/digital-setup/", "digital-marketing": "/marketing/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/"};
+  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/understand/", "digital-optimization": "/plan/", "digital-marketing": "/grow/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/"};
   var GFG_ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
   function gfgPath(id) { id = GFG_ALIAS[id] || id; return GFG_SLUG[id] || '/'; }
   var out = {};
@@ -58,7 +56,7 @@ function build() {
   var also = SERVICES.filter(function (s) { return !s.core; });
   var coreCards = core.map(function (s) {
     return '<div class="svc">' + (s.tag === s.name ? '' : '<span class="tag">' + s.tag + '</span>') + '<h3>' + esc(s.name) + '</h3><p>' + s.short + '</p>' +
-      '<a class="more" href="#' + s.id + '" data-go="' + s.id + '">Explore ' + esc(s.name.charAt(0).toLowerCase() + s.name.slice(1)) + '&nbsp;→</a></div>';
+      '<a class="more" href="#' + s.id + '" data-go="' + s.id + '">Explore ' + esc(s.name) + '&nbsp;→</a></div>';
   }).join('');
   var alsoCards = also.map(function (o) {
     return '<a href="#' + o.id + '" data-go="' + o.id + '"><span class="tag">' + o.tag + '</span><strong>' + esc(o.name) + '</strong><span>Learn more →</span></a>';
@@ -72,12 +70,12 @@ function build() {
 
   // Service pages
   var PKG = {
-    insights: { title: 'Research and strategy packages', note: 'Research and strategy share the same foundation, so you can start small or combine them. Survey panel costs are passed through at cost.', items: [{"n": "Local Pulse", "t": "Quick test", "p": "$1,250", "b": ["Short survey (10–12 questions)", "Local or niche sampling", "Summary of key findings"], "rec": false, "mo": false, "d": "A short survey to answer one key question"}, {"n": "Core Insights Study", "t": "Segmentation", "p": "$3,500", "b": ["Full survey design (15–25 questions)", "Customer segmentation and data analysis", "Detailed insights report"], "rec": false, "mo": false, "d": "Learn who your customers are and why they buy"}, {"n": "Full Blueprint", "t": "Insights + strategy", "p": "$6,500", "b": ["Complete customer research", "Competitor and local pricing review", "Go-to-market plan: personas, messaging, and channel mix"], "rec": false, "mo": false, "d": "Customer research plus a go-to-market plan"}, {"n": "Strategic Advisory", "t": "Ongoing", "p": "$1,500", "b": ["Ongoing data review and trend tracking", "Bi-weekly strategy check-ins", "Marketing roadmap updates"], "rec": false, "mo": true, "d": "Ongoing strategy check-ins and data review"}] },
-    optimize: { title: 'Digital setup packages', note: 'Every project starts with a free call and a written quote.', items: [{"n": "Audit Sprint", "t": "Find the leaks", "p": "$750", "b": ["Website and conversion review", "GA4 and ad pixel health check", "Local SEO audit and fix list"], "rec": false, "mo": false, "d": "Find what’s costing you leads, with a clear fix list"}, {"n": "Tracking & SEO Setup", "t": "Fix the foundation", "p": "$1,200", "b": ["Tag Manager, GA4, and pixel setup", "Form and phone call tracking", "On-page SEO and speed fixes"], "rec": false, "mo": false, "d": "Track every call and form, and fix SEO basics"}, {"n": "Website Build", "t": "New site", "p": "$2,500", "b": ["Mobile-friendly 3–6 page site", "Conversion-focused copy and design", "Analytics and forms built in"], "rec": false, "mo": false, "d": "A new 3–6 page site built to bring in leads"}, {"n": "Site Care Basic", "t": "Ongoing", "p": "$50", "b": ["Managed hosting, SSL, and backups", "Monthly health check", "Updates as needed at $75/hour"], "rec": false, "mo": true, "d": "Hosting, SSL, backups, and a monthly health check. Updates billed hourly as needed"}, {"n": "Site Care Plus", "t": "Ongoing", "p": "$150", "b": ["Everything in Site Care Basic", "Up to 2 hours of updates each month", "Priority turnaround"], "rec": false, "mo": true, "d": "Everything in Basic, plus up to 2 hours of updates each month"}] },
-    grow: { title: 'Marketing plans', note: 'Monthly management fee. Ad spend is paid directly to the platforms.', items: [{"n": "Starter", "t": "One platform", "p": "$150", "b": ["Google or Meta ads", "Campaign setup and monitoring", "Monthly results snapshot"], "rec": false, "mo": true, "d": "One ad platform, set up and managed"}, {"n": "Growth", "t": "Multi-channel", "p": "$500", "b": ["Google Search plus Meta ads", "Bi-weekly testing and adjustments", "8–12 scheduled social posts a month"], "rec": false, "mo": true, "d": "Google and Meta ads, plus regular social posts"}, {"n": "Scale", "t": "Full funnel", "p": "$1,500", "b": ["Search, paid social, and retargeting", "Ongoing ad and landing page testing", "Full monthly analytics and attribution"], "rec": false, "mo": true, "d": "Full-funnel ads, testing, and reporting"}] }
+    insights: { title: 'Understand packages', note: 'Each tier builds on the one before it. Survey panel costs are passed through at cost.', items: [{"n": "Snapshot", "t": "Right now", "p": "$500", "mo": false}, {"n": "Pulse", "t": "Next month", "p": "$1,500", "mo": false}, {"n": "Deep Dive", "t": "Next year", "p": "$3,500", "mo": false}] },
+    optimize: { title: 'Plan packages', note: 'Every project starts with a free call and a written quote.', items: [{"n": "Social media audit", "p": "$250", "mo": false}, {"n": "Website audit", "p": "$500", "mo": false}, {"n": "Audit bundle", "p": "$650", "mo": false}, {"n": "Brand refresh", "p": "$1,000", "mo": false}, {"n": "Full Blueprint", "p": "$6,500", "mo": false}, {"n": "Advisory retainer", "p": "$1,500", "mo": true}] },
+    grow: { title: 'Grow plans', note: 'Ad spend is paid directly to the platforms.', items: [{"n": "Starter website", "p": "$1,500", "mo": false}, {"n": "Photo shoot", "p": "$500", "mo": false}, {"n": "Site Care", "p": "$50", "mo": true}, {"n": "Ads", "p": "$150", "mo": true}, {"n": "Content", "p": "$400", "mo": true}] }
   };
   var PKG_FOR = { 'strategy': 'insights', 'digital-optimization': 'optimize', 'digital-marketing': 'grow' };
-  var PKG_META = { insights: { label: 'Strategy', page: 'strategy' }, optimize: { label: 'Digital setup', page: 'digital-optimization' }, grow: { label: 'Marketing', page: 'digital-marketing' } };
+  var PKG_META = { insights: { label: 'Understand', page: 'strategy' }, optimize: { label: 'Plan', page: 'digital-optimization' }, grow: { label: 'Grow', page: 'digital-marketing' } };
   function priceNum(p) { return parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0; }
   function packagesBlock(id) {
     var g = PKG[PKG_FOR[id]];
@@ -90,41 +88,59 @@ function build() {
     return '<div class="stack svc-sec" style="gap:16px" id="' + id + '-pricing"><h2>Pricing</h2><div class="price-stats">' + cards.join('') +
       '<div class="price-stat price-cta"><span>Every project starts with a free call and a written quote.</span><a class="more" href="#pricing" data-go="pricing">See all pricing →</a></div></div></div>';
   }
-  var PRICING = {
-    once: { tab: 'One Time Projects', sub: 'Built once, and yours to keep.', rows: [
-      { n: 'Strategy', p: '$1,250 – $7,000+', d: 'Customer research, pricing, positioning, and a marketing plan you can act on. Most projects run 4–8 weeks.', page: 'strategy', more: 'About strategy' },
-      { n: 'Website and tracking', p: '$750 – $6,000+', d: 'A website audit or a new 3–6 page site, call and form tracking in GA4, and local SEO so customers find you.', page: 'digital-optimization', more: 'About digital setup' },
-      { n: 'Photo or video shoot', pre: 'From', p: '$500', d: 'On-site photos and short clips of your space, team, products, and work, edited and ready to post.' },
-      { n: 'Custom project', p: 'Priced to scope', words: true, d: 'Something specific in mind, like a social profile refresh, a one-off campaign, or a quick fix? We’ll scope it and quote it.' },
-      { n: 'Hourly consulting', p: '$150', u: '/hr', d: 'For one focused question, like an agency proposal, a campaign before launch, or a pricing decision. One-hour minimum.' }
+  var LINEUP = [
+    { id: 'understand', step: 'Step 1', n: 'Understand', sub: 'Research on your customers, competitors, menu, and prices. Each tier builds on the last.', rows: [
+      { n: 'Snapshot', t: 'Where you stand right now', p: '$500', d: 'How you compare with 3–5 nearby competitors on reviews, social, menu and prices, and website. A one-page scorecard plus your top 3 opportunities.' },
+      { n: 'Pulse', t: 'What to do next month', p: '$1,500', d: 'A 10–12 question survey of your customers, built around the one question that matters most to you right now.' },
+      { n: 'Deep Dive', t: 'Where to go next year', p: '$3,500', d: 'A 15–25 question survey with customer segments and a detailed report on who buys, why, and what they’ll pay. Survey panel costs are passed through at cost.' }
     ] },
-    monthly: { tab: 'Monthly Support', sub: 'Ongoing help, billed monthly.', rows: [
-      { n: 'Content and posting', pre: 'From', p: '$800', u: '/mo', d: 'Fresh photos, reels, and captions each month, scheduled and posted for you. Final price depends on how much you need.' },
-      { n: 'Ads management', p: '$150 – $2,500+', u: '/mo', d: 'Google, Facebook, and Instagram campaigns aimed at your best customers, with a plain-language monthly report. Ad spend is paid to the platforms directly.', page: 'digital-marketing', more: 'About marketing' },
-      { n: 'Site Care', p: '$50 – $150', u: '/mo', d: 'Hosting, backups, and updates for your website.' },
-      { n: 'Advisory retainer', p: '$1,500 – $3,000', u: '/mo', d: 'A set number of hours each month for check-ins, data review, and a senior second opinion when you need one.' }
+    { id: 'plan', step: 'Step 2', n: 'Plan', sub: 'Audits and strategy that turn what we learn into a clear plan.', rows: [
+      { n: 'Social media audit', p: '$250', d: 'A review of your Instagram, Facebook, and Google profiles with a short visual report and your top fixes.' },
+      { n: 'Website audit', p: '$500', d: 'Speed, search, tracking, and how easy it is to call or book from a phone. $750 when we also review your Google Analytics and Search Console data.' },
+      { n: 'Audit bundle', p: '$650', d: 'Both audits, plus a check that your name, hours, logo, and photos match across Google, Yelp, your website, and Instagram.' },
+      { n: 'Brand refresh', p: '$1,000 – $2,000', d: 'An updated logo, colors, and fonts, with a one-page guide so everything looks like the same business.' },
+      { n: 'Full Blueprint', p: '$6,500', d: 'Customer research, a competitor and pricing review, and a complete go-to-market plan: who to target, what to say, and where to spend.' },
+      { n: 'Advisory retainer', pre: 'From', p: '$1,500', u: '/mo', d: 'Regular check-ins, data review, and a senior second opinion when you need one. Hourly consulting is $150/hr.' }
+    ] },
+    { id: 'grow', step: 'Step 3', n: 'Grow', sub: 'The hands-on work, priced for owners who can’t wear every hat.', rows: [
+      { n: 'Starter website', p: '$1,500', d: 'A clean 1–3 page site with easy ways to call or book. A full site with more pages is $2,500.' },
+      { n: 'Site Care', care: true, d: 'Hosting and upkeep for your website. Pay yearly and get two months free.' },
+      { n: 'Photo shoot', pre: 'From', p: '$500', d: 'On-site photos of your space, team, and products, edited and ready to post.' },
+      { n: 'Content and posting', p: '$400 – $800', u: '/mo', d: 'Fresh photos and posts each month, scheduled for you. Pick a light plan or a full one.' },
+      { n: 'Ads management', pre: 'From', p: '$150', u: '/mo', d: 'Google, Meta, and TikTok campaigns with a plain-language monthly report. Ad spend is paid to the platforms directly.' }
     ] }
-  };
+  ];
+  var CARE = [
+    { n: 'Basic', mo: '$50', yr: '$500', d: 'Hosting, SSL, backups, and a monthly health check. Updates $75/hr.' },
+    { n: 'Plus', mo: '$150', yr: '$1,500', d: 'Everything in Basic, up to 2 hours of updates each month, and priority turnaround.' }
+  ];
   var COMBOS = [
-    ['Photo shoot', 'Social profile refresh', '+Social ads'],
-    ['Website', 'Site Care', '+Google Ads'],
-    ['Strategy', 'Advisory retainer']
+    ['Snapshot', 'Social media audit', '+Photo shoot'],
+    ['Starter website', 'Site Care', 'Free tracking', '+Ads'],
+    ['Deep Dive', 'Full Blueprint', '+Advisory retainer']
   ];
   function renderPricing() {
-    var keys = ['once', 'monthly'];
     var row = function (r) {
-      return '<div class="pr-row"><div class="pr-name"><h2>' + r.n + '</h2><p>' + r.d + '</p>' +
-        '</div>' +
-        '<div class="pr-price' + (r.words ? ' pr-words' : '') + '">' + (r.pre ? '<small>' + r.pre + '</small>' : '') + '<strong>' + r.p + '</strong>' + (r.u ? '<em>' + r.u + '</em>' : '') + '</div>' +
-        (r.page ? '<a class="more" href="#' + r.page + '" data-go="' + r.page + '">' + r.more + ' →</a>' : '') + '</div>';
+      if (r.care) {
+        return '<div class="pr-row pr-care"><div class="pr-name"><h3>' + r.n + '</h3><p>' + r.d + '</p>' +
+          '<div class="care-toggle" role="group" aria-label="Site Care billing"><button type="button" data-care="mo" aria-pressed="true">Monthly</button><button type="button" data-care="yr" aria-pressed="false">Yearly</button></div>' +
+          '<div class="care-plans">' + CARE.map(function (c) {
+            return '<div class="care-plan"><div class="care-top"><strong>' + c.n + '</strong><span class="care-price"><b data-mo="' + c.mo + '" data-yr="' + c.yr + '">' + c.mo + '</b><em data-mo="/mo" data-yr="/yr">/mo</em></span></div><p>' + c.d + '</p></div>';
+          }).join('') + '</div></div></div>';
+      }
+      return '<div class="pr-row"><div class="pr-name"><h3>' + r.n + (r.t ? ' <span class="pr-when">' + r.t + '</span>' : '') + '</h3><p>' + r.d + '</p></div>' +
+        '<div class="pr-price">' + (r.pre ? '<small>' + r.pre + '</small>' : '') + '<strong>' + r.p + '</strong>' + (r.u ? '<em>' + r.u + '</em>' : '') + '</div></div>';
     };
-    return '<div class="pr-toggle" role="tablist" aria-label="Pricing type">' + keys.map(function (k, i) {
-        return '<button type="button" role="tab" id="pr-tab-' + k + '" aria-controls="pr-panel-' + k + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-pr="' + k + '">' + PRICING[k].tab + '</button>';
-      }).join('') + '</div>' +
-      keys.map(function (k, i) {
-        return '<div class="pr-panel" role="tabpanel" id="pr-panel-' + k + '" aria-labelledby="pr-tab-' + k + '"' + (i ? ' hidden' : '') + '><p class="pr-panel-sub">' + PRICING[k].sub + '</p>' + PRICING[k].rows.map(row).join('') + '</div>';
+    return '<nav class="pr-jump" aria-label="Jump to a step">' + LINEUP.map(function (g, i) {
+        return '<a href="#pr-' + g.id + '" data-scroll="pr-' + g.id + '"><span>' + (i + 1) + '</span>' + g.n + '</a>' + (i < LINEUP.length - 1 ? '<i aria-hidden="true">→</i>' : '');
+      }).join('') + '</nav>' +
+      LINEUP.map(function (g) {
+        return '<section class="pr-panel pr-step" id="pr-' + g.id + '"><div class="pr-step-head"><span class="pr-step-n">' + g.step + '</span><h2>' + g.n + '</h2><p class="pr-panel-sub">' + g.sub + '</p></div>' + g.rows.map(row).join('') + '</section>';
       }).join('') +
-      '<div class="pr-combos"><h2>Common combinations</h2><p>Most clients start with a project and add monthly support later. Dashed items are optional.</p>' +
+      '<div class="pr-loop"><div class="pr-loop-ic" aria-hidden="true">↻</div><div><span class="eyebrow">Included free</span><h2>Know where every customer came from.</h2>' +
+        '<p>Tracking is the loop that ties all three steps together. With any website or ads plan we set up Google Analytics, click-to-call and form alerts, booking alerts, Google and Meta tags, and tagged social links, so no customer gets lost. On its own, tracking setup is $400.</p>' +
+        '<ul class="checks"><li>A free 30-day tracking check-in with every Grow project</li><li>You own your domain, accounts, and data. Always.</li><li>Paid call-tracking numbers are optional, billed by the provider</li></ul></div></div>' +
+      '<div class="pr-combos"><h2>Common combinations</h2><p>Start anywhere. Most clients begin with one step and add the next when they’re ready. Dashed items are optional.</p>' +
       COMBOS.map(function (c) {
         return '<ul class="pr-combo">' + c.map(function (x, j) { return '<li' + (x.charAt(0) === '+' ? ' class="opt"' : '') + '>' + (j ? '<i aria-hidden="true">+</i>' : '') + '<span>' + (x.charAt(0) === '+' ? x.slice(1) + ', optional' : x) + '</span></li>'; }).join('') + '</ul>';
       }).join('') + '</div>';
@@ -132,7 +148,7 @@ function build() {
   out['pricing-list'] = renderPricing();
   var WEBSITE_BLOCK =
     '<div class="stack" style="gap:20px">' +
-      '<div class="stack" style="gap:8px"><h2>Your website: fix it or build it new</h2><p class="lede">Your website is where most customers decide whether to reach out. We start by improving what you have, and build new only when that’s the better investment.</p></div>' +
+      '<div class="stack" style="gap:8px"><h2>Your website: fix it or build it new</h2><p class="lede">Your website is where most customers decide whether to reach out. The audit tells us whether a few fixes are enough, or whether a new site from Grow is the better investment.</p></div>' +
       '<div class="web-pair">' +
         '<div class="web-card"><span class="tag">Website optimization</span><h3>Make your current site work harder</h3>' +
           '<ul class="checks"><li>Speed and mobile fixes</li><li>Clear calls to action on key pages</li><li>SEO basics so customers can find you</li></ul>' +
@@ -144,26 +160,26 @@ function build() {
       '<p class="form-note">Not sure which you need? We’ll tell you honestly during the audit. Often a few targeted fixes are enough.</p>' +
     '</div>';
   var ASKING = {
-    'strategy': ['Who are my best customers, really?', 'Where should my marketing dollars go?', 'What makes us different, and how do we say it?', 'Would customers pay more for this?'],
-    'digital-optimization': ['Why isn’t my website bringing in calls?', 'Do I need a new website or just fixes?', 'Where are my leads coming from?', 'Do my website and social pages look like the same business?'],
-    'digital-marketing': ['Should I advertise on Google, Facebook, or Instagram?', 'How much should I spend on ads?', 'Are my ads actually making money?', 'Why aren’t my boosted posts working?']
+    'strategy': ['Who are my best customers, really?', 'How do we compare with the place down the street?', 'Would customers pay more for this?', 'What should we add to the menu next?'],
+    'digital-optimization': ['Why isn’t my website bringing in calls?', 'Do my website and social pages look like the same business?', 'Do I need a new logo?', 'Where should my marketing dollars go?'],
+    'digital-marketing': ['Should I advertise on Google, Facebook, or TikTok?', 'Do I need a new website?', 'How do I keep posting when I’m this busy?', 'Are my ads actually making money?']
   };
   var QA = [{"key": "segmentation", "tag": "Segmentation", "q": "Who are my most valuable customers?", "a": "A profile of your top customer groups and what each is worth"}, {"key": "drivers", "tag": "Drivers analysis", "q": "Why do they choose me?", "a": "The reasons people buy, ranked by impact"}, {"key": "pricing", "tag": "Pricing research", "q": "What will they pay?", "a": "A recommended price range backed by customer data"}, {"key": "attribution", "tag": "Attribution", "q": "Which channels bring them in?", "a": "Which channels drive sales and what each one costs"}, {"key": "positioning", "tag": "Positioning", "q": "What should my brand stand for?", "a": "A positioning map and the message to lead with"}];
   var HOW = {
     'strategy': [
-      ['Survey your customers', 'Weeks 1–3', 'We design and run a survey built around your key business questions.', 'Real answers from real customers.'],
-      ['Analyze the data', 'Weeks 3–5', 'We segment, rank, and test what your customers say.', 'Clear patterns, not guesses.'],
-      ['Present your plan', 'Weeks 6–8', 'We walk you through the findings and a plan you can act on.', 'Who to target, what to say, where to spend.']
+      ['Snapshot', 'Right now · 1 week', 'We compare you with 3–5 nearby competitors on reviews, social, menu and prices, and website.', 'A one-page scorecard and your top 3 opportunities.'],
+      ['Pulse', 'Next month · 2–3 weeks', 'We survey your customers around the one question that matters most right now.', 'A real answer, from real customers.'],
+      ['Deep Dive', 'Next year · 6–8 weeks', 'A full survey with customer segments, drivers, and pricing.', 'Who buys, why, and what they’ll pay.']
     ],
     'digital-optimization': [
-      ['Audit', '1–2 weeks', 'We review your website, social pages, ad accounts, and tracking.', 'A ranked list of what to fix.'],
-      ['Fix or build', '2–6 weeks', 'We make the fixes, or build a new site when that’s the better call.', 'A site that turns visits into leads.'],
-      ['Track and hand off', 'Final week', 'We confirm every call and form is tracked and show you how to read it.', 'Leads you can count.']
+      ['Audit', '1–2 weeks', 'We review your social pages, website, and listings, and check that they all match.', 'A ranked list of what to fix.'],
+      ['Refresh', '2–4 weeks', 'When it’s needed, we update your logo, colors, and fonts.', 'A look that’s the same everywhere.'],
+      ['Plan', '1–2 weeks', 'We turn what we found into priorities, a budget, and a timeline.', 'Who to target, what to say, where to spend.']
     ],
     'digital-marketing': [
-      ['Plan', 'Week 1', 'We set your audience, budget, and channels using what we know about your customers.', 'Spend aimed at likely buyers.'],
-      ['Launch and test', 'Weeks 2–4', 'We launch your campaigns and test ads, audiences, and offers.', 'Quick learning, less waste.'],
-      ['Report monthly', 'Every month', 'You get a plain-language report on results and what we recommend next.', 'Know what each dollar brings back.']
+      ['Build', '2–6 weeks', 'We build your website, shoot your photos, or set up your ads, with tracking built in.', 'Everything ready to bring in customers.'],
+      ['Launch and track', 'Day 1', 'We go live and confirm every call, form, and booking is tracked.', 'No customer gets lost.'],
+      ['Check in', 'Day 30, then monthly', 'A free 30-day tracking check-in, then a plain-language report each month.', 'Know what each dollar brings back.']
     ]
   };
   function howBlock(id) {
@@ -216,6 +232,7 @@ function build() {
     }).join('') + '</nav>';
   }
   SERVICES.forEach(function (s) {
+    out['faqld-' + s.id] = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.slice(0, 4).map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) });
     var pool = SERVICES.filter(function (o) { return o.id !== s.id && !!o.core === !!s.core; })
       .concat(SERVICES.filter(function (o) { return !!o.core !== !!s.core; })).slice(0, 3);
     var others = pool.map(function (o) {
@@ -277,7 +294,7 @@ function build() {
         '<div class="row2">' +
           '<div class="field"><label for="' + p + '-tel">Phone <span class="opt">(optional)</span></label><input id="' + p + '-tel" name="phone" type="tel" autocomplete="tel"></div>' +
           '<div class="field"><label for="' + p + '-topic">I need help with</label><select id="' + p + '-topic" name="topic">' +
-            '<option>Strategy and customer research</option><option>Digital setup: website, tracking, or Site Care</option><option>Marketing: ads and content</option><option>Not sure yet</option>' +
+            '<option>Understand: customer and competitor research</option><option>Plan: audits, brand refresh, or strategy</option><option>Grow: website, photos, content, or ads</option><option>Not sure yet</option>' +
           '</select></div>' +
         '</div>' +
         '<div class="field"><label for="' + p + '-msg">Message</label><textarea id="' + p + '-msg" name="message" placeholder="A sentence or two about your business and what you’d like to fix."></textarea></div>' +
@@ -294,7 +311,7 @@ function build() {
 // Links inside the content use "#page" ids; turn them into real page addresses
 // so they work without JavaScript (the site script does the same on load).
 const raw = build();
-const SLUG = {"home": "/", "services": "/services/", "strategy": "/strategy/", "digital-optimization": "/digital-setup/", "digital-marketing": "/marketing/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/", "intro": "/introphoto/"};
+const SLUG = {"home": "/", "services": "/services/", "strategy": "/understand/", "digital-optimization": "/plan/", "digital-marketing": "/grow/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/", "intro": "/introphoto/"};
 const ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
 function fixLinks(html) {
   return html.replace(/href="#([\w-]+)" data-go="([\w-]+)"/g, function (m, h, id) { return 'href="' + (SLUG[ALIAS[id] || id] || '/') + '" data-go="' + id + '"'; });
