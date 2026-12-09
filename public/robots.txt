@@ -1,5 +1,7 @@
 # Search engines and AI assistants are welcome to read this site.
 User-agent: *
 Allow: /
+# Keep the résumé out of search results (it is linked from the About page only).
+Disallow: /jason-parnass-resume.pdf
 
 Sitemap: https://greatfoldgroup.com/sitemap.xml

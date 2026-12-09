@@ -1,0 +1,22 @@
+---
+// Site header and main menu. The menu link for the current page is marked.
+const { page } = Astro.props;
+const SERVICE_PAGES = ['strategy', 'digital-optimization', 'digital-marketing'];
+const navKey = SERVICE_PAGES.includes(page) ? 'services' : page;
+---
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" data-go="home" aria-label="Great Fold Group home">
+      <img class="brand-mark" src="/img/gfg-mark.webp" width="43" height="30" alt="" aria-hidden="true">
+      <span class="brand-name">Great Fold <span>Group</span></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main" id="main-nav" aria-label="Main">
+      <a href="/services/" data-go="services" aria-current={navKey === "services" ? "page" : undefined}>Services</a>
+      <a href="/portfolio/" data-go="portfolio" aria-current={navKey === "portfolio" ? "page" : undefined}>Portfolio</a>
+      <a href="/pricing/" data-go="pricing" aria-current={navKey === "pricing" ? "page" : undefined}>Pricing</a>
+      <a href="/about/" data-go="about" aria-current={navKey === "about" ? "page" : undefined}>About</a>
+      <a class="btn btn-primary" href="/contact/" data-go="contact" aria-current={navKey === "contact" ? "page" : undefined}>Contact</a>
+    </nav>
+  </div>
+</header>

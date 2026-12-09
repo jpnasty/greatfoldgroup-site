@@ -1,0 +1,16 @@
+---
+// "Let's talk" band above the footer. Hidden on Home and Contact, which have their own form.
+interface Props { headline?: string; hidden?: boolean }
+const { headline = 'Want to know where your marketing budget should go? Let’s talk.', hidden = false } = Astro.props;
+---
+<section class="cta" id="cta-band" aria-label="Get in touch" hidden={hidden}>
+  <div class="wrap">
+    <div class="cta-card">
+      <div>
+        <h2>{headline}</h2>
+        <p class="meta">Or <a class="cta-call" href="tel:+14242535313">call us today</a> at (424) 253-5313</p>
+      </div>
+      <a class="btn btn-light" href="/contact/" data-go="contact">Let’s Talk Today</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+// Shared layout for every page: <head>, header, footer, call bar and site script.
+// Each page passes its own title/description tags (slot "meta"), any page-only
+// styles (slot "head") and page-only scripts (slot "end").
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CallBar from '../components/CallBar.astro';
+
+interface Props {
+  page: string;            // page id used by the site script (window.GFG_PAGE)
+  cta?: boolean;           // show the "Let's talk" band (default true)
+  ctaHeadline?: string;    // custom headline for that band
+  callBar?: boolean;       // sticky Call / Book bar on phones (default true)
+  callBarBook?: { href: string; label: string }; // custom main button for that bar
+}
+const { page, cta = true, ctaHeadline, callBar = true, callBarBook } = Astro.props;
+// Version stamps so browsers fetch fresh CSS/JS after each change.
+const stamp = (f: string) => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+const cssV = stamp('public/css/site.css');
+const jsV = stamp('public/js/site.js');
+const pageScript = `window.GFG_PAGE = ${JSON.stringify(page)};`;
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<slot name="meta" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#141917">
+<script is:inline set:html={pageScript}></script>
+<style is:inline>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script is:inline>
+/* Privacy-aware tag setup. Ads tags (Google Ads, Meta) only run when the visitor
+   has not opted out and the browser is not sending Global Privacy Control. */
+(function () {
+  var KEY = 'gfg-optout', stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var gpc = navigator.globalPrivacyControl === true;
+  var optOut = gpc || stored === '1';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var ads = optOut ? 'denied' : 'granted';
+  window.gtag('consent', 'default', { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: 'granted' });
+  window.dataLayer.push({ event: 'gfg_privacy', ads_allowed: !optOut, gpc: gpc });
+  window.gfgPrivacy = {
+    optedOut: optOut, gpc: gpc,
+    set: function (out) { try { if (out) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
+  };
+  var GTM_ID = 'GTM-TZ76LSF5';
+  if (GTM_ID) {
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(j);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&amp;family=Sora:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href={`/css/site.css?v=${cssV}`}>
+<slot name="head" />
+</head>
+<body>
+
+<Header page={page} />
+
+<main>
+<slot />
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Example study" hidden=""><button type="button" class="lb-close" id="lb-close" aria-label="Close">×</button><img id="lb-img" alt=""></div>
+
+{cta ? <CtaBand headline={ctaHeadline} hidden={page === 'home' || page === 'contact'} /> : <div id="cta-band" hidden></div>}
+
+<Footer />
+
+<script is:inline src={`/js/site.js?v=${jsV}`}></script>
+{callBar && <CallBar bookHref={callBarBook?.href} bookLabel={callBarBook?.label} />}
+<slot name="end" />
+</body></html>
