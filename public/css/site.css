@@ -814,6 +814,19 @@ footer.site .brand-mark { background: #F6F8F7; border-radius: 8px; padding: 5px 
 :root[data-theme="dark"] .brand-mark { background: #F6F8F7; border-radius: 7px; padding: 4px 5px; height: 34px; box-sizing: border-box; }
 @media (max-width: 520px) { header .brand-mark { height: 26px; } header .brand-name { font-size: 0.8rem; letter-spacing: 0.08em; } }
 
+/* Process steps (home + services): compact, one line each */
+.steps-compact { gap: 20px; }
+.steps-compact::before { top: 15px; left: 16px; }
+.steps-compact .n { width: 32px; height: 32px; margin-bottom: 6px; }
+.steps-compact .n::after { font-size: 0.9rem; }
+.steps-compact strong { font-size: 1.15rem; margin-top: 2px; }
+.steps-compact span.d { font-size: 0.92rem; }
+.band.tint .steps-compact .n { box-shadow: 0 0 0 5px var(--tint); }
+@media (max-width: 760px) {
+  .steps-compact li { grid-template-columns: 32px minmax(0, 1fr); padding-bottom: 18px; }
+  .steps-compact li:not(:last-child)::before { left: 15px; top: 32px; }
+}
+
 /* Phone call bar */
 
 .mcta { display: none; }
