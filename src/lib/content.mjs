@@ -90,41 +90,59 @@ function build() {
     return '<div class="stack svc-sec" style="gap:16px" id="' + id + '-pricing"><h2>Pricing</h2><div class="price-stats">' + cards.join('') +
       '<div class="price-stat price-cta"><span>Every project starts with a free call and a written quote.</span><a class="more" href="#pricing" data-go="pricing">See all pricing →</a></div></div></div>';
   }
-  var PRICING = {
-    once: { tab: 'One Time Projects', sub: 'Built once, and yours to keep.', rows: [
-      { n: 'Strategy', p: '$1,250 – $7,000+', d: 'Customer research, pricing, positioning, and a marketing plan you can act on. Most projects run 4–8 weeks.', page: 'strategy', more: 'About strategy' },
-      { n: 'Website and tracking', p: '$750 – $6,000+', d: 'A website audit or a new 3–6 page site, call and form tracking in GA4, and local SEO so customers find you.', page: 'digital-optimization', more: 'About digital setup' },
-      { n: 'Photo or video shoot', pre: 'From', p: '$500', d: 'On-site photos and short clips of your space, team, products, and work, edited and ready to post.' },
-      { n: 'Custom project', p: 'Priced to scope', words: true, d: 'Something specific in mind, like a social profile refresh, a one-off campaign, or a quick fix? We’ll scope it and quote it.' },
-      { n: 'Hourly consulting', p: '$150', u: '/hr', d: 'For one focused question, like an agency proposal, a campaign before launch, or a pricing decision. One-hour minimum.' }
+  var LINEUP = [
+    { id: 'understand', step: 'Step 1', n: 'Understand', sub: 'Research on your customers, competitors, menu, and prices. Each tier builds on the last.', rows: [
+      { n: 'Snapshot', t: 'Where you stand right now', p: '$500', d: 'How you compare with 3–5 nearby competitors on reviews, social, menu and prices, and website. A one-page scorecard plus your top 3 opportunities.' },
+      { n: 'Pulse', t: 'What to do next month', p: '$1,500', d: 'A 10–12 question survey of your customers, built around the one question that matters most to you right now.' },
+      { n: 'Deep Dive', t: 'Where to go next year', p: '$3,500', d: 'A 15–25 question survey with customer segments and a detailed report on who buys, why, and what they’ll pay. Survey panel costs are passed through at cost.' }
     ] },
-    monthly: { tab: 'Monthly Support', sub: 'Ongoing help, billed monthly.', rows: [
-      { n: 'Content and posting', pre: 'From', p: '$800', u: '/mo', d: 'Fresh photos, reels, and captions each month, scheduled and posted for you. Final price depends on how much you need.' },
-      { n: 'Ads management', p: '$150 – $2,500+', u: '/mo', d: 'Google, Facebook, and Instagram campaigns aimed at your best customers, with a plain-language monthly report. Ad spend is paid to the platforms directly.', page: 'digital-marketing', more: 'About marketing' },
-      { n: 'Site Care', p: '$50 – $150', u: '/mo', d: 'Hosting, backups, and updates for your website.' },
-      { n: 'Advisory retainer', p: '$1,500 – $3,000', u: '/mo', d: 'A set number of hours each month for check-ins, data review, and a senior second opinion when you need one.' }
+    { id: 'plan', step: 'Step 2', n: 'Plan', sub: 'Audits and strategy that turn what we learn into a clear plan.', rows: [
+      { n: 'Social media audit', p: '$250', d: 'A review of your Instagram, Facebook, and Google profiles with a short visual report and your top fixes.' },
+      { n: 'Website audit', p: '$500', d: 'Speed, search, tracking, and how easy it is to call or book from a phone. $750 when we also review your Google Analytics and Search Console data.' },
+      { n: 'Audit bundle', p: '$650', d: 'Both audits, plus a check that your name, hours, logo, and photos match across Google, Yelp, your website, and Instagram.' },
+      { n: 'Brand refresh', p: '$1,000 – $2,000', d: 'An updated logo, colors, and fonts, with a one-page guide so everything looks like the same business.' },
+      { n: 'Full Blueprint', p: '$6,500', d: 'Customer research, a competitor and pricing review, and a complete go-to-market plan: who to target, what to say, and where to spend.' },
+      { n: 'Advisory retainer', pre: 'From', p: '$1,500', u: '/mo', d: 'Regular check-ins, data review, and a senior second opinion when you need one. Hourly consulting is $150/hr.' }
+    ] },
+    { id: 'grow', step: 'Step 3', n: 'Grow', sub: 'The hands-on work, priced for owners who can’t wear every hat.', rows: [
+      { n: 'Starter website', p: '$1,500', d: 'A clean 1–3 page site with easy ways to call or book. A full site with more pages is $2,500.' },
+      { n: 'Site Care', care: true, d: 'Hosting and upkeep for your website. Pay yearly and get two months free.' },
+      { n: 'Photo shoot', pre: 'From', p: '$500', d: 'On-site photos of your space, team, and products, edited and ready to post.' },
+      { n: 'Content and posting', p: '$400 – $800', u: '/mo', d: 'Fresh photos and posts each month, scheduled for you. Pick a light plan or a full one.' },
+      { n: 'Ads management', pre: 'From', p: '$150', u: '/mo', d: 'Google, Meta, and TikTok campaigns with a plain-language monthly report. Ad spend is paid to the platforms directly.' }
     ] }
-  };
+  ];
+  var CARE = [
+    { n: 'Basic', mo: '$50', yr: '$500', d: 'Hosting, SSL, backups, and a monthly health check. Updates $75/hr.' },
+    { n: 'Plus', mo: '$150', yr: '$1,500', d: 'Everything in Basic, up to 2 hours of updates each month, and priority turnaround.' }
+  ];
   var COMBOS = [
-    ['Photo shoot', 'Social profile refresh', '+Social ads'],
-    ['Website', 'Site Care', '+Google Ads'],
-    ['Strategy', 'Advisory retainer']
+    ['Snapshot', 'Social media audit', '+Photo shoot'],
+    ['Starter website', 'Site Care', 'Free tracking', '+Ads'],
+    ['Deep Dive', 'Full Blueprint', '+Advisory retainer']
   ];
   function renderPricing() {
-    var keys = ['once', 'monthly'];
     var row = function (r) {
-      return '<div class="pr-row"><div class="pr-name"><h2>' + r.n + '</h2><p>' + r.d + '</p>' +
-        '</div>' +
-        '<div class="pr-price' + (r.words ? ' pr-words' : '') + '">' + (r.pre ? '<small>' + r.pre + '</small>' : '') + '<strong>' + r.p + '</strong>' + (r.u ? '<em>' + r.u + '</em>' : '') + '</div>' +
-        (r.page ? '<a class="more" href="#' + r.page + '" data-go="' + r.page + '">' + r.more + ' →</a>' : '') + '</div>';
+      if (r.care) {
+        return '<div class="pr-row pr-care"><div class="pr-name"><h3>' + r.n + '</h3><p>' + r.d + '</p>' +
+          '<div class="care-toggle" role="group" aria-label="Site Care billing"><button type="button" data-care="mo" aria-pressed="true">Monthly</button><button type="button" data-care="yr" aria-pressed="false">Yearly</button></div>' +
+          '<div class="care-plans">' + CARE.map(function (c) {
+            return '<div class="care-plan"><div class="care-top"><strong>' + c.n + '</strong><span class="care-price"><b data-mo="' + c.mo + '" data-yr="' + c.yr + '">' + c.mo + '</b><em data-mo="/mo" data-yr="/yr">/mo</em></span></div><p>' + c.d + '</p></div>';
+          }).join('') + '</div></div></div>';
+      }
+      return '<div class="pr-row"><div class="pr-name"><h3>' + r.n + (r.t ? ' <span class="pr-when">' + r.t + '</span>' : '') + '</h3><p>' + r.d + '</p></div>' +
+        '<div class="pr-price">' + (r.pre ? '<small>' + r.pre + '</small>' : '') + '<strong>' + r.p + '</strong>' + (r.u ? '<em>' + r.u + '</em>' : '') + '</div></div>';
     };
-    return '<div class="pr-toggle" role="tablist" aria-label="Pricing type">' + keys.map(function (k, i) {
-        return '<button type="button" role="tab" id="pr-tab-' + k + '" aria-controls="pr-panel-' + k + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-pr="' + k + '">' + PRICING[k].tab + '</button>';
-      }).join('') + '</div>' +
-      keys.map(function (k, i) {
-        return '<div class="pr-panel" role="tabpanel" id="pr-panel-' + k + '" aria-labelledby="pr-tab-' + k + '"' + (i ? ' hidden' : '') + '><p class="pr-panel-sub">' + PRICING[k].sub + '</p>' + PRICING[k].rows.map(row).join('') + '</div>';
+    return '<nav class="pr-jump" aria-label="Jump to a step">' + LINEUP.map(function (g, i) {
+        return '<a href="#pr-' + g.id + '" data-scroll="pr-' + g.id + '"><span>' + (i + 1) + '</span>' + g.n + '</a>' + (i < LINEUP.length - 1 ? '<i aria-hidden="true">→</i>' : '');
+      }).join('') + '</nav>' +
+      LINEUP.map(function (g) {
+        return '<section class="pr-panel pr-step" id="pr-' + g.id + '"><div class="pr-step-head"><span class="pr-step-n">' + g.step + '</span><h2>' + g.n + '</h2><p class="pr-panel-sub">' + g.sub + '</p></div>' + g.rows.map(row).join('') + '</section>';
       }).join('') +
-      '<div class="pr-combos"><h2>Common combinations</h2><p>Most clients start with a project and add monthly support later. Dashed items are optional.</p>' +
+      '<div class="pr-loop"><div class="pr-loop-ic" aria-hidden="true">↻</div><div><span class="eyebrow">Included free</span><h2>Know where every customer came from.</h2>' +
+        '<p>Tracking is the loop that ties all three steps together. With any website or ads plan we set up Google Analytics, click-to-call and form alerts, booking alerts, Google and Meta tags, and tagged social links, so no customer gets lost. On its own, tracking setup is $400.</p>' +
+        '<ul class="checks"><li>A free 30-day tracking check-in with every Grow project</li><li>You own your domain, accounts, and data. Always.</li><li>Paid call-tracking numbers are optional, billed by the provider</li></ul></div></div>' +
+      '<div class="pr-combos"><h2>Common combinations</h2><p>Start anywhere. Most clients begin with one step and add the next when they’re ready. Dashed items are optional.</p>' +
       COMBOS.map(function (c) {
         return '<ul class="pr-combo">' + c.map(function (x, j) { return '<li' + (x.charAt(0) === '+' ? ' class="opt"' : '') + '>' + (j ? '<i aria-hidden="true">+</i>' : '') + '<span>' + (x.charAt(0) === '+' ? x.slice(1) + ', optional' : x) + '</span></li>'; }).join('') + '</ul>';
       }).join('') + '</div>';
