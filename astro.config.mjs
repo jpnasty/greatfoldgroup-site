@@ -6,4 +6,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   compressHTML: false,
+  // Old service page addresses (before Understand / Plan / Grow, Dec 2026)
+  redirects: { '/strategy/': '/understand/', '/digital-setup/': '/plan/', '/marketing/': '/grow/' },
 });
