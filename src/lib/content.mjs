@@ -43,8 +43,8 @@ function build() {
   ];
   var STEPS = [
     ['Talk', 'Free · 20 min', 'A quick call about your business, goals, and budget.'],
-    ['Plan', 'Within 1 week', 'We scope the work and send a written proposal with a clear price.'],
-    ['Do', 'Typically 4–8 weeks', 'We do the research or build the work, with regular check-ins.'],
+    ['Scope', 'Within 1 week', 'We pick the right step for you and send a written proposal with a clear price.'],
+    ['Do', 'Typically 2–8 weeks', 'We do the research or build the work, with regular check-ins.'],
     ['Review', 'Ongoing', 'We walk you through the results and clear next steps.']
   ];
 
