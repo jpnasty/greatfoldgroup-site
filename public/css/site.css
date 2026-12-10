@@ -1001,3 +1001,25 @@ body.pf-lock .mcta { display: none; }
 .pr-loop .eyebrow { background: rgba(255,255,255,.12); color: #CFE8DA; }
 .loop-ring li span { flex: none; display: grid; place-items: center; text-align: center; }
 @media (max-width: 860px) { .loop-ring .lr-c { width: auto; flex-direction: row; } }
+
+/* Loop ring scroll animation (JS sets --p from 0 to 1 and .on on each step) */
+.loop-ring.is-anim { --p: 0; border-color: color-mix(in srgb, var(--accent-mid) 45%, transparent); }
+.loop-ring.is-anim li { z-index: 1; transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1), border-color .45s ease, box-shadow .45s ease; }
+.loop-ring.is-anim li:not(.on) { opacity: .45; transform: translate(-50%, -50%) scale(.92); box-shadow: none; }
+.loop-ring.is-anim li.on:not(.lr-c) { border-color: var(--accent-mid); }
+.loop-ring.is-anim li span { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.loop-ring.is-anim li:not(.on) span { transform: scale(.7); }
+.loop-ring.is-anim .lr-c b { display: inline-block; transform: rotate(calc(var(--p) * 360deg)); }
+.loop-ring.is-anim .lr-c.on { animation: lr-pulse 1.6s ease-out 1; }
+@keyframes lr-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 0 0 26px transparent; } }
+/* progress arc drawn over the dashed ring */
+.loop-ring.is-anim::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--accent) calc(var(--p) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
+/* the travelling dot */
+.loop-ring.is-anim::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none; transform: rotate(calc(var(--p) * 360deg));
+  background: radial-gradient(circle at 50% 9px, var(--accent) 0 6px, color-mix(in srgb, var(--accent) 25%, transparent) 6.5px 9px, transparent 9.5px); }
+@media (max-width: 860px) {
+  .loop-ring.is-anim::before, .loop-ring.is-anim::after { display: none; }
+  .loop-ring.is-anim li:not(.on) { transform: translateX(-10px) scale(.97); }
+}
