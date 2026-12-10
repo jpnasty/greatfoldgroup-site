@@ -264,6 +264,33 @@
     b.addEventListener('click', function () { p.set(!p.optedOut); });
   })();
 
+  // "No customer gets lost" ring: a dot travels the loop as you scroll, lighting each step
+  (function () {
+    var ring = document.querySelector('.loop-ring');
+    if (!ring || !window.requestAnimationFrame) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var items = [ring.querySelector('.lr-u'), ring.querySelector('.lr-p'), ring.querySelector('.lr-g'), ring.querySelector('.lr-c')];
+    var at = [0.02, 0.33, 0.67, 0.97];
+    ring.classList.add('is-anim');
+    var queued = false;
+    function update() {
+      queued = false;
+      var r = ring.getBoundingClientRect(), vh = window.innerHeight || 800;
+      // round ring: finish as its middle nears mid-screen; stacked list on phones: finish as its bottom clears the sticky call bar
+      var stacked = window.innerWidth <= 860;
+      var start = stacked ? vh * 0.95 : vh * 0.9, end = stacked ? vh * 0.82 - r.height : vh * 0.45 - r.height / 2;
+      var p = (start - r.top) / (start - end);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      ring.style.setProperty('--p', p.toFixed(4));
+      items.forEach(function (li, i) { if (li) li.classList.toggle('on', p >= at[i]); });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  })();
+
   /*gfg-social*/
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-social]');
