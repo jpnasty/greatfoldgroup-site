@@ -47,7 +47,7 @@ function build() {
   ];
 
   function esc(s) { return s.replace(/&/g, '&amp;'); }
-  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/understand/", "digital-optimization": "/plan/", "digital-marketing": "/grow/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/"};
+  var GFG_SLUG = {"home": "/", "services": "/services/", "strategy": "/understand/", "digital-optimization": "/plan/", "digital-marketing": "/grow/", "about": "/about/", "pricing": "/pricing/", "contact": "/contact/", "privacy": "/privacy/", "terms": "/terms/", "portfolio": "/portfolio/", "packages": "/packages/"};
   var GFG_ALIAS = { 'consumer-insights': 'strategy', 'marketing-strategy': 'strategy', 'website-optimization': 'digital-optimization', 'web-design': 'digital-optimization' };
   function gfgPath(id) { id = GFG_ALIAS[id] || id; return GFG_SLUG[id] || '/'; }
   var out = {};

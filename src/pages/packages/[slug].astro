@@ -12,7 +12,8 @@ const contact = `/contact/?package=${encodeURIComponent(p.full)}`;
 <Fragment slot="meta">
 <title>{p.full}, from {p.from} | Great Fold Group</title>
 <meta name="description" content={`${p.line} Starts at ${p.from} ${p.unit}.`}>
-<meta name="robots" content="noindex, follow">
+<link rel="canonical" href={`https://greatfoldgroup.com/packages/${p.slug}/`}>
+<meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
 </Fragment>
 <Fragment slot="head">
 <style is:inline>
