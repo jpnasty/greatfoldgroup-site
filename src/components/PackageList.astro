@@ -1,0 +1,47 @@
+---
+// Simple-list package rows shown at the top of the Pricing page.
+import { PACKAGES } from '../lib/packages.mjs';
+---
+<style is:inline>
+.pk-sec { padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 80px); }
+.pk-head { display: grid; justify-items: start; gap: 10px; max-width: 640px; margin-bottom: 28px; }
+.pk-head h2 { font: 700 var(--s-2)/1.1 var(--f-display); margin: 0; letter-spacing: -0.02em; }
+.pk-head p { color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
+.pk-cta { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); }
+.pk-cta::after { content: "→"; }
+.pk-note { margin-top: 28px; color: var(--ink-soft); font-size: var(--s-small); }
+.pk-from { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.pk-price { font: 700 2rem/1 var(--f-display); letter-spacing: -0.02em; }
+.pk-unit { font-size: .9rem; color: var(--ink-soft); font-weight: 500; }
+.v2 .list { border-top: 1px solid var(--ink); }
+.v2 a.row { display: grid; grid-template-columns: 56px 1fr auto 40px; align-items: center; gap: 20px; padding: 28px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .2s, padding .2s; }
+.v2 a.row:hover { background: var(--accent-soft); padding-inline: 16px; }
+.v2 .num { font: 600 .9rem/1 var(--f-display); color: var(--ink-soft); }
+.v2 h3 { font: 700 clamp(1.4rem, 1rem + 1.6vw, 2.2rem)/1.1 var(--f-display); margin: 0 0 6px; letter-spacing: -0.02em; }
+.v2 p { margin: 0; color: var(--ink-soft); }
+.v2 .pr { text-align: right; }
+.v2 .pr .pk-price { font-size: 1.5rem; }
+.v2 .arrow { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.v2 .m-only { display: none; }
+.pr-all { font: 700 var(--s-2)/1.1 var(--f-display); margin: 0; letter-spacing: -0.02em; }
+@media (max-width: 720px) {
+  .v2 a.row { grid-template-columns: 1fr auto; gap: 8px 16px; }
+  .v2 .num, .v2 .arrow { display: none; }
+  .v2 .m-only { display: inline-flex; margin-top: 8px; }
+}
+</style>
+  <div class="pk-sec v2">
+    <div class="wrap">
+      <div class="pk-head"><span class="eyebrow">Packages</span><h2>Four ways to grow.</h2><p>Start with one. Add more when you’re ready.</p></div>
+      <div class="list">
+        {PACKAGES.map((p, i) => (
+          <a class="row" href={`/pricing/${p.slug}/`}>
+            <span class="num">0{i + 1}</span>
+            <div><h3>{p.name}</h3><p>{p.line}</p><span class="pk-cta m-only">See what’s included</span></div>
+            <div class="pr"><div class="pk-from">Starts at</div><div class="pk-price">{p.from}</div><div class="pk-unit">{p.unit}</div></div>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
