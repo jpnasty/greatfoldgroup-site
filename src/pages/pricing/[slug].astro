@@ -8,11 +8,11 @@ const { p } = Astro.props;
 const others = PACKAGES.filter((o) => o.slug !== p.slug);
 const contact = `/contact/?package=${encodeURIComponent(p.full)}`;
 ---
-<Base page="packages" ctaHeadline={`Ready to talk about the ${p.full}?`} callBarBook={{ href: contact, label: 'Get a quote' }}>
+<Base page="pricing" ctaHeadline={`Ready to talk about the ${p.full}?`} callBarBook={{ href: contact, label: 'Get a quote' }}>
 <Fragment slot="meta">
 <title>{p.full}, from {p.from} | Great Fold Group</title>
 <meta name="description" content={`${p.line} Starts at ${p.from} ${p.unit}.`}>
-<link rel="canonical" href={`https://greatfoldgroup.com/packages/${p.slug}/`}>
+<link rel="canonical" href={`https://greatfoldgroup.com/pricing/${p.slug}/`}>
 <meta property="og:image" content="https://greatfoldgroup.com/og-image.png">
 </Fragment>
 <Fragment slot="head">
@@ -48,11 +48,11 @@ main section.view { padding-block: 0; }
 </style>
 </Fragment>
 
-<section class="view" id="packages" data-view="">
+<section class="view" id="pricing" data-view="">
   <div class="wrap">
     <div class="pd-hero">
       <div>
-        <a class="back" href="/packages/">← All packages</a>
+        <a class="back" href="/pricing/">← All pricing</a>
         <h1>{p.full}</h1>
         <p>{p.intro}</p>
         <div class="pd-price"><span class="f">Starts at</span><span class="n">{p.from}</span><span class="u">{p.unit}</span></div>
@@ -73,7 +73,7 @@ main section.view { padding-block: 0; }
     </div>
     <div class="pd-more">
       <h2>Other packages</h2>
-      <div class="row">{others.map((o) => <a href={`/packages/${o.slug}/`}><span>{o.name}<br><small>from {o.from} {o.unit}</small></span><span>→</span></a>)}</div>
+      <div class="row">{others.map((o) => <a href={`/pricing/${o.slug}/`}><span>{o.name}<br><small>from {o.from} {o.unit}</small></span><span>→</span></a>)}</div>
     </div>
   </div>
 </section>

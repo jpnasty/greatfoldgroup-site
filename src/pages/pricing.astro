@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { content } from '../lib/content.mjs';
+import PackagePicker from '../components/PackagePicker.astro';
 ---
 <Base page="pricing">
 <Fragment slot="meta">
@@ -26,8 +27,10 @@ import { content } from '../lib/content.mjs';
         <p class="lede">Fortune 500 thinking, priced for small business. Understand your customers, plan what to do, then grow. Start with whichever step you need. Every engagement begins with a free call and a written quote.</p>
       </div>
     </div>
+    <PackagePicker />
     <div class="band" style="padding-top:24px">
       <div class="wrap stack" style="gap:20px">
+        <h2 class="pr-all">Full price list</h2>
         <div id="pricing-list" class="pr-list"><Fragment set:html={content['pricing-list']} /></div>
         <ul class="pr-notes">
           <li>Don’t see what you need? Just ask. These are our most common requests, not a complete list.</li>
