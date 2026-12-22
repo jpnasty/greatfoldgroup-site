@@ -53,13 +53,14 @@ main section.view#home { padding-block: 0; }
 }
 .sf-h2 { font: 700 clamp(2rem, 1.4rem + 2.2vw, 3.1rem)/1.06 var(--f-display); letter-spacing: -0.025em; margin: 0; }
 .sf-lede { color: var(--ink-soft); font-size: 1.12rem; margin: 12px 0 0; max-width: 52ch; }
-.sf-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--accent); margin-top: 40px; }
-.sf-path a { text-decoration: none; color: inherit; padding: 28px 28px 8px 0; }
-.sf-path a + a { padding-left: 28px; border-left: 1px solid var(--line); }
-.sf-path h3 { font: 700 2rem/1.1 var(--f-display); color: var(--accent); margin: 0; display: flex; align-items: center; gap: 12px; letter-spacing: -0.02em; }
-.sf-path h3 i { font-style: normal; font-size: 1.3rem; transition: transform .25s ease; }
-.sf-path a:hover h3 i { transform: translateX(6px); }
-.sf-path p { color: var(--ink-soft); margin: 10px 0 0; max-width: 30ch; }
+.sf-start { background: var(--tint); }
+.sf-start .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-block: 0 56px; }
+.sf-start p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+.sf-start p b { color: var(--ink); }
+.sf-start .wrap > div { display: flex; gap: 12px; flex-wrap: wrap; }
+.sf-start a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.sf-start a:hover { background: var(--accent); color: #fff; }
+.sf-start i { font-style: normal; }
 .sf-photos { overflow: hidden; }
 .sf-photos .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
 .sf-photos .top a { color: var(--accent); font-weight: 700; text-decoration: none; }
@@ -70,12 +71,9 @@ main section.view#home { padding-block: 0; }
   .sf-hero { min-height: 0; }
   .sf-hero::after { background: linear-gradient(0deg, rgba(20,25,23,.9) 0%, rgba(27,77,62,.7) 100%); }
   .sf-hero .wrap { padding-block: 56px 48px; }
-  .sf-path { grid-template-columns: 1fr; }
-  .sf-path a, .sf-path a + a { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .sf-reel img { height: 230px; }
+      .sf-reel img { height: 230px; }
 }
-@media (prefers-reduced-motion: reduce) { .sf-path h3 i { transition: none; } }
-</style>
+@media (prefers-reduced-motion: reduce) { </style>
 </Fragment>
   <section class="view" id="home" data-view="">
     <div class="sf-hero" role="img" aria-label="Weathered wood planks with peeling green paint">
@@ -95,19 +93,12 @@ main section.view#home { padding-block: 0; }
       ))}
     </div></nav>
 
-    <div class="band">
-      <div class="wrap">
-        <h2 class="sf-h2">Start wherever you are.</h2>
-        <p class="sf-lede">Big brands study, plan, then grow. We bring that same path to local businesses, and you can step in at any point.</p>
-        <div class="sf-path">
-          <a href="/understand/" data-go="strategy"><h3>Understand <i aria-hidden="true">→</i></h3><p>Research on your customers, competitors, menu, and prices.</p></a>
-          <a href="/plan/" data-go="digital-optimization"><h3>Plan <i aria-hidden="true">→</i></h3><p>Social and website audits, a brand refresh, and a plan for where to spend.</p></a>
-          <a href="/grow/" data-go="digital-marketing"><h3>Grow <i aria-hidden="true">→</i></h3><p>Photos, posts, websites, and ads, done for you every month.</p></a>
-        </div>
-      </div>
-    </div>
-
     <PriceCards more />
+
+    <div class="sf-start"><div class="wrap">
+      <p><b>Not ready for a package?</b> Big brands study and plan before they spend. You can too.</p>
+      <div><a href="/understand/" data-go="strategy">Understand your customers <i aria-hidden="true">→</i></a><a href="/plan/" data-go="digital-optimization">Plan with an audit <i aria-hidden="true">→</i></a></div>
+    </div></div>
 
     <div class="band sf-photos">
       <div class="wrap top">
