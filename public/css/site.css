@@ -718,20 +718,22 @@ form.inquiry { background: var(--sheet); border: 1px solid var(--line); border-r
 .cta-card .cta-call { color: #FFFFFF; font-weight: 600; }
 
 /*gfg-social*/
-.social { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
-.social a { display: inline-flex; align-items: center; gap: 8px; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor; opacity: .85; transition: opacity .2s, background .2s; }
+.social a:hover { opacity: 1; }
 .social svg { flex: none; }
 footer.site .social-h { margin: 22px 0 0; }
 .contact-social { margin-top: 22px; }
 .contact-social h2 { font: 600 0.8rem var(--f-body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0 0 10px; }
 .contact-social .social { margin-top: 0; }
-.contact-social a { color: var(--accent); font-weight: 600; text-decoration: none; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--sheet); }
+.contact-social a { color: var(--accent); border-color: var(--line); background: var(--sheet); opacity: 1; }
 .contact-social a:hover { border-color: var(--accent); }
 /*/gfg-social*/
 footer.site { background: var(--night); color: var(--on-night-soft); font-size: var(--s-small); }
 footer.site .wrap { padding-block: 44px; display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
 footer.site h4 { font: 600 0.8rem var(--f-body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-night); margin-bottom: 12px; }
 footer.site nav { display: flex; flex-direction: column; gap: 8px; }
+footer.site nav.social { flex-direction: row; gap: 10px; }
 footer.site a { color: var(--on-night-soft); text-decoration: none; }
 footer.site a:hover { color: #FFFFFF; }
 footer.site .brand { color: var(--on-night); margin-bottom: 14px; }
