@@ -1,0 +1,129 @@
+---
+// Storefront price cards: the 4 packages with a month-to-month / 3-month plan switch.
+// Prices come from src/lib/packages.mjs (change PLAN_DISCOUNT there).
+import { PACKAGES, CARD, PLAN_PCT, planPrice, money } from '../lib/packages.mjs';
+interface Props { heading?: string; level?: 'h1' | 'h2'; more?: boolean }
+const { heading = 'Simple prices. Save when you stay.', level = 'h2', more = false } = Astro.props;
+const H = level;
+
+function price(p, plan) {
+  const once = plan ? planPrice(p.once) : p.once;
+  const mo = plan ? planPrice(p.monthly) : p.monthly;
+  if (p.once && p.monthly) return { amt: money(once), per: '', unit: `then ${money(mo)}/mo` };
+  if (p.once) return { amt: money(once), per: '', unit: plan ? 'per shoot, one a month' : 'per shoot' };
+  return { amt: money(mo), per: '/mo', unit: p.slug === 'ads' ? 'plus ad spend' : 'billed monthly' };
+}
+function was(p) {
+  const parts = [];
+  if (p.once) parts.push(money(p.once));
+  if (p.monthly) parts.push(money(p.monthly) + '/mo');
+  return parts.join(' + ');
+}
+---
+<style is:inline>
+.sf-price { background: var(--tint); }
+.sf-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-bottom: 36px; }
+.sf-top .h { font: 700 clamp(2rem, 1.4rem + 2.2vw, 3.1rem)/1.06 var(--f-display); letter-spacing: -0.025em; margin: 0; max-width: 16ch; }
+.sf-top p { color: var(--ink-soft); font-size: 1.12rem; margin: 12px 0 0; max-width: 46ch; }
+.sf-toggle { display: inline-flex; background: var(--sheet); border: 1px solid var(--line); border-radius: 999px; padding: 6px; position: relative; }
+.sf-toggle button { position: relative; z-index: 1; font: 600 1rem/1 var(--f-body); border: 0; background: none; padding: 14px 22px; border-radius: 999px; cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 10px; white-space: nowrap; transition: color .25s ease; }
+.sf-toggle button[aria-pressed="true"] { color: var(--accent-ink); }
+.sf-toggle .pill { position: absolute; top: 6px; bottom: 6px; left: 6px; width: 0; border-radius: 999px; background: var(--accent); transition: transform .35s cubic-bezier(.3,.7,.2,1), width .35s cubic-bezier(.3,.7,.2,1); }
+.sf-toggle .save { font-size: .8rem; padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.sf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.sf-card { background: var(--sheet); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.sf-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.sf-card .sf-ph { aspect-ratio: 4/3; overflow: hidden; }
+.sf-card .sf-ph { background: var(--night-2); }
+.sf-card .sf-ph img { display: block; width: 100%; height: 100%; object-fit: cover; background: none; transition: transform .6s ease; }
+.sf-card:hover .ph img { transform: scale(1.04); }
+.sf-card .bd { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.sf-card h3 { font: 700 1.5rem/1.1 var(--f-display); margin: 0; letter-spacing: -0.02em; }
+.sf-card .line { color: var(--ink-soft); margin: 8px 0 18px; font-size: 1rem; }
+.sf-card .from { font-size: .85rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.sf-card .amt { font: 700 2.4rem/1 var(--f-display); letter-spacing: -0.03em; }
+.sf-card .amt small { font-size: 1.1rem; letter-spacing: 0; }
+.sf-card .unit { font-size: .92rem; color: var(--ink-soft); margin-top: 4px; }
+.sf-card .was { font-size: .92rem; color: var(--ink-soft); min-height: 1.5em; margin-top: 2px; }
+.sf-card ul { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 8px; font-size: .98rem; }
+.sf-card li { position: relative; padding-left: 28px; }
+.sf-card li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
+.sf-card .acts { margin-top: auto; display: grid; gap: 10px; }
+.sf-card .acts .btn { justify-content: center; }
+.sf-card .acts a.more { text-align: center; font-weight: 600; color: var(--accent); text-decoration: none; font-size: .95rem; }
+.sf-card .acts a.more:hover { text-decoration: underline; }
+.sf-card [data-plan] { display: none; }
+.sf-price.is-plan .sf-card [data-plan] { display: block; }
+.sf-price.is-plan .sf-card [data-month] { display: none; }
+.sf-price.is-plan .sf-card .pr { animation: sfIn .45s ease; }
+@keyframes sfIn { from { opacity: .2; transform: translateY(6px); } }
+.sf-note { margin: 26px 0 0; color: var(--ink-soft); font-size: .95rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sf-note a { color: var(--accent); font-weight: 700; }
+@media (max-width: 1020px) { .sf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .sf-cards { grid-template-columns: 1fr; }
+  .sf-toggle { width: 100%; }
+  .sf-toggle button { flex: 1; justify-content: center; padding: 13px 10px; font-size: .95rem; }
+  .sf-toggle .save { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sf-card, .sf-card .sf-ph img, .sf-toggle .pill { transition: none; } .sf-price.is-plan .sf-card .pr { animation: none; } }
+</style>
+<div class="band sf-price" id="packages">
+  <div class="wrap">
+    <div class="sf-top">
+      <div>
+        <H class="h">{heading}</H>
+        <p>Starting prices for every package. Go month to month, or commit to three months and save {PLAN_PCT} on every part of it.</p>
+      </div>
+      <div class="sf-toggle" role="group" aria-label="Choose how you pay">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-term="month" aria-pressed="true">Month to month</button>
+        <button type="button" data-term="plan" aria-pressed="false">3-month plan <span class="save">Save {PLAN_PCT}</span></button>
+      </div>
+    </div>
+    <div class="sf-cards">
+      {PACKAGES.map((p) => {
+        const m = price(p, false), q = price(p, true), c = CARD[p.slug];
+        return (
+          <article class="sf-card">
+            <div class="sf-ph"><img src={`/img/work/${p.img}-600.webp`} alt="" width="600" height="450" loading="lazy" decoding="async"></div>
+            <div class="bd">
+              <h3>{p.name}</h3>
+              <p class="line">{c.line}</p>
+              <div class="pr">
+                <div class="from">Starts at</div>
+                <div data-month><div class="amt">{m.amt}<small>{m.per}</small></div><div class="unit">{m.unit}</div><div class="was"></div></div>
+                <div data-plan><div class="amt">{q.amt}<small>{q.per}</small></div><div class="unit">{q.unit}</div><div class="was">Was <s>{was(p)}</s></div></div>
+              </div>
+              <ul>{c.includes.map((x) => <li>{x}</li>)}</ul>
+              <div class="acts">
+                <a class="btn btn-primary" href={`/contact/?package=${encodeURIComponent(p.full)}`}>Get started</a>
+                <a class="more" href={`/pricing/${p.slug}/`}>See what’s included</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="sf-note">
+      <span>Every price is a starting point. After a free call, your written quote confirms the final price. Ad spend is paid to Google, Meta, or TikTok directly.</span>
+      {more && <a href="/pricing/" data-go="pricing">See all pricing →</a>}
+    </p>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var box = document.querySelector('.sf-price'); if (!box) return;
+  var pill = box.querySelector('.sf-toggle .pill'), btns = box.querySelectorAll('.sf-toggle button');
+  function place(b) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = 'translateX(' + (b.offsetLeft - 6) + 'px)'; }
+  function set(b) {
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    box.classList.toggle('is-plan', b.getAttribute('data-term') === 'plan'); place(b);
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b); }); });
+  function cur() { return box.querySelector('.sf-toggle [aria-pressed="true"]'); }
+  place(cur());
+  window.addEventListener('resize', function () { place(cur()); });
+  if (document.fonts) document.fonts.ready.then(function () { place(cur()); });
+})();
+</script>

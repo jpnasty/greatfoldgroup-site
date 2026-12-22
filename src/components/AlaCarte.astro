@@ -1,0 +1,24 @@
+---
+// À la carte list: one-off services with starting prices (from src/lib/packages.mjs).
+import { ALACARTE, money } from '../lib/packages.mjs';
+---
+<style is:inline>
+.sf-alc h2 { font: 700 clamp(2rem, 1.4rem + 2.2vw, 3.1rem)/1.06 var(--f-display); letter-spacing: -0.025em; margin: 0; }
+.sf-alc .lede { color: var(--ink-soft); font-size: 1.12rem; margin: 12px 0 36px; }
+.sf-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.sf-menu div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sf-menu strong { font-size: 1.15rem; display: block; }
+.sf-menu span.n { color: var(--ink-soft); font-size: .95rem; }
+.sf-menu b { font: 700 1.2rem/1 var(--f-display); white-space: nowrap; }
+.sf-menu b em { font: 500 .85rem/1 var(--f-body); font-style: normal; color: var(--ink-soft); margin-right: 4px; }
+@media (max-width: 720px) { .sf-menu { grid-template-columns: 1fr; } }
+</style>
+<div class="band sf-alc" id="alacarte">
+  <div class="wrap">
+    <h2>Just need one thing?</h2>
+    <p class="lede">Order à la carte. No plan, no commitment. Prices shown are starting points.</p>
+    <div class="sf-menu">
+      {ALACARTE.map((i) => <div><span><strong>{i.name}</strong><span class="n">{i.note}</span></span><b><em>from</em>{money(i.price)}{i.unit || ''}</b></div>)}
+    </div>
+  </div>
+</div>

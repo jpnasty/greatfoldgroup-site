@@ -72,7 +72,7 @@ function build() {
   var PKG = {
     insights: { title: 'Understand packages', note: 'Each tier builds on the one before it. Survey panel costs are passed through at cost.', items: [{"n": "Snapshot", "t": "Right now", "p": "$500", "mo": false}, {"n": "Pulse", "t": "Next month", "p": "$1,500", "mo": false}, {"n": "Deep Dive", "t": "Next year", "p": "$3,500", "mo": false}] },
     optimize: { title: 'Plan packages', note: 'Every project starts with a free call and a written quote.', items: [{"n": "Social media audit", "p": "$250", "mo": false}, {"n": "Website audit", "p": "$500", "mo": false}, {"n": "Audit bundle", "p": "$650", "mo": false}, {"n": "Brand refresh", "p": "$1,000", "mo": false}, {"n": "Full Blueprint", "p": "$6,500", "mo": false}, {"n": "Advisory retainer", "p": "$1,500", "mo": true}] },
-    grow: { title: 'Grow plans', note: 'Ad spend is paid directly to the platforms.', items: [{"n": "Starter website", "p": "$1,500", "mo": false}, {"n": "Photo shoot", "p": "$500", "mo": false}, {"n": "Site Care", "p": "$50", "mo": true}, {"n": "Ads", "p": "$150", "mo": true}, {"n": "Content", "p": "$400", "mo": true}] }
+    grow: { title: 'Grow plans', note: 'Ad spend is paid directly to the platforms.', items: [{"n": "Starter website", "p": "$1,500", "mo": false}, {"n": "Photo shoot", "p": "$500", "mo": false}, {"n": "Site Care", "p": "$50", "mo": true}, {"n": "Ads", "p": "$150", "mo": true}, {"n": "Social media", "p": "$800", "mo": true}] }
   };
   var PKG_FOR = { 'strategy': 'insights', 'digital-optimization': 'optimize', 'digital-marketing': 'grow' };
   var PKG_META = { insights: { label: 'Understand', page: 'strategy' }, optimize: { label: 'Plan', page: 'digital-optimization' }, grow: { label: 'Grow', page: 'digital-marketing' } };
@@ -106,7 +106,7 @@ function build() {
       { n: 'Starter website', p: '$1,500', d: 'A clean 1–3 page site with easy ways to call or book. A full site with more pages is $2,500.' },
       { n: 'Site Care', care: true, d: 'Hosting and upkeep for your website. Pay yearly and get two months free.' },
       { n: 'Photo shoot', pre: 'From', p: '$500', d: 'On-site photos of your space, team, and products, edited and ready to post.' },
-      { n: 'Content and posting', p: '$400–$800', u: '/mo', d: 'Fresh photos and posts each month, scheduled for you. Pick a light plan or a full one.' },
+      { n: 'Social media management', pre: 'From', p: '$800', u: '/mo', d: 'A shoot every quarter, plus 12 posts and 4 Reels a month, written and scheduled for you.' },
       { n: 'Ads management', pre: 'From', p: '$150', u: '/mo', d: 'Google, Meta, and TikTok campaigns with a plain-language monthly report. Ad spend is paid to the platforms directly.' }
     ] }
   ];

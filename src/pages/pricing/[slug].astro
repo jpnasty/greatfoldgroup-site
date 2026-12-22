@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { PACKAGES } from '../../lib/packages.mjs';
+import { PACKAGES, planPrice, money, PLAN_PCT } from '../../lib/packages.mjs';
 export function getStaticPaths() {
   return PACKAGES.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
 const others = PACKAGES.filter((o) => o.slug !== p.slug);
+const plan = p.once && p.monthly ? `${money(planPrice(p.once))} + ${money(planPrice(p.monthly))}/mo` : p.once ? `${money(planPrice(p.once))} a shoot, one a month` : `${money(planPrice(p.monthly))}/mo`;
 const contact = `/contact/?package=${encodeURIComponent(p.full)}`;
 ---
 <Base page="pricing" ctaHeadline={`Ready to talk about the ${p.full}?`} callBarBook={{ href: contact, label: 'Get a quote' }}>
@@ -27,6 +28,7 @@ main section.view { padding-block: 0; }
 .pd-price .f { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .pd-price .n { font: 700 2.6rem/1 var(--f-display); letter-spacing: -0.02em; }
 .pd-price .u { color: var(--ink-soft); }
+.pd-plan { margin: -10px 0 22px !important; font-size: 1rem !important; }
 .pd-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 .pd-body { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; padding-bottom: clamp(48px, 6vw, 80px); }
 .pd-box { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
@@ -56,6 +58,7 @@ main section.view { padding-block: 0; }
         <h1>{p.full}</h1>
         <p>{p.intro}</p>
         <div class="pd-price"><span class="f">Starts at</span><span class="n">{p.from}</span><span class="u">{p.unit}</span></div>
+        <p class="pd-plan">Or <strong>{plan}</strong> on a 3-month plan (save {PLAN_PCT}).</p>
         <div class="pd-btns">
           <a class="btn btn-primary" href={contact}>Get a quote</a>
           <a class="btn btn-ghost" href="tel:+14242535313">Call (424) 253-5313</a>
