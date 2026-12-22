@@ -60,20 +60,12 @@ main section.view#home { padding-block: 0; }
 .sf-path h3 i { font-style: normal; font-size: 1.3rem; transition: transform .25s ease; }
 .sf-path a:hover h3 i { transform: translateX(6px); }
 .sf-path p { color: var(--ink-soft); margin: 10px 0 0; max-width: 30ch; }
-.sf-photos { background: var(--night-2); color: var(--on-night); overflow: hidden; }
-.sf-photos .sf-h2 { color: var(--on-night); }
-.sf-photos .sf-lede { color: var(--on-night-soft); }
+.sf-photos { overflow: hidden; }
 .sf-photos .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
-.sf-photos .top a { color: #A9DCBF; font-weight: 700; text-decoration: none; }
+.sf-photos .top a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .sf-photos .top a:hover { text-decoration: underline; }
 .sf-reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 12px max(20px, calc((100vw - var(--wrap)) / 2 + 20px)); scrollbar-width: thin; }
 .sf-reel img { display: block; background: none; height: 320px; width: auto; border-radius: var(--r-md); scroll-snap-align: start; flex: 0 0 auto; }
-.sf-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 40px 0 0; }
-.sf-steps li { border-top: 3px solid var(--accent-mid); padding-top: 18px; }
-.sf-steps strong { font: 700 1.6rem/1.1 var(--f-display); display: block; }
-.sf-steps .when { display: block; color: var(--accent); font-weight: 600; font-size: .92rem; margin: 4px 0 8px; }
-.sf-steps p { color: var(--ink-soft); margin: 0; }
-@media (max-width: 1020px) { .sf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .sf-hero { min-height: 0; }
   .sf-hero::after { background: linear-gradient(0deg, rgba(20,25,23,.9) 0%, rgba(27,77,62,.7) 100%); }
@@ -81,7 +73,6 @@ main section.view#home { padding-block: 0; }
   .sf-path { grid-template-columns: 1fr; }
   .sf-path a, .sf-path a + a { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .sf-reel img { height: 230px; }
-  .sf-steps { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sf-path h3 i { transition: none; } }
 </style>
@@ -131,18 +122,6 @@ main section.view#home { padding-block: 0; }
         <img src="/img/work/street-food-600.webp" alt="Street food held up in a busy market" loading="lazy" height="320">
         <img src="/img/work/craftsman-cocktail-bar-600.webp" alt="A busy cocktail bar with a neon sign" loading="lazy" height="320">
         <img src="/img/work/ashland-hill-beer-600.webp" alt="A branded beer glass on a bar table" loading="lazy" height="320">
-      </div>
-    </div>
-
-    <div class="band">
-      <div class="wrap">
-        <h2 class="sf-h2">How it works</h2>
-        <ol class="sf-steps">
-          <li><strong>Talk</strong><span class="when">Free, 20 minutes</span><p>A quick call about your business, goals, and budget.</p></li>
-          <li><strong>Scope</strong><span class="when">Within a week</span><p>We pick the right fit and send a written quote.</p></li>
-          <li><strong>Do</strong><span class="when">2 to 8 weeks</span><p>We do the work, with regular check-ins.</p></li>
-          <li><strong>Review</strong><span class="when">Ongoing</span><p>We walk you through results and next steps.</p></li>
-        </ol>
       </div>
     </div>
 
