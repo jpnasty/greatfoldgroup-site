@@ -15,10 +15,11 @@ The Great Fold Group website, built with [Astro](https://astro.build) and publis
 | Service pages, pricing table, process steps, contact form | `src/lib/content.mjs` |
 | Styles shared by every page | `public/css/site.css` |
 | Site behavior (menu, forms, carousels, tracking events) | `public/js/site.js` |
-| Images, icons, résumé, robots.txt, sitemap, CNAME | `public/` |
+| Images, icons, résumé, robots.txt, CNAME | `public/` |
+| Sitemap (built from the page list and git history) | `src/pages/sitemap.xml.js` |
 
 Pages keep their old addresses (`/pricing/`, `/introphoto/`, ...). `/introphoto/` is the ad landing page:
-it is `noindex`, and it stays out of the menu and `sitemap.xml`. Add any new public page to `public/sitemap.xml`.
+it is `noindex`, and it stays out of the menu and `sitemap.xml`. Add any new public page to the list in `src/pages/sitemap.xml.js`, which builds `sitemap.xml` and dates each page by its last commit.
 
 ## Working on it
 
