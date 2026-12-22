@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { content } from '../lib/content.mjs';
-import PackageList from '../components/PackageList.astro';
+import PriceCards from '../components/PriceCards.astro';
+import AlaCarte from '../components/AlaCarte.astro';
+import Faq from '../components/Faq.astro';
 ---
 <Base page="pricing">
 <Fragment slot="meta">
@@ -24,13 +26,15 @@ import PackageList from '../components/PackageList.astro';
       <div class="stack">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-go="home">Home</a><span>/</span><span>Pricing</span></nav>
         <h1>Pricing</h1>
-        <p class="lede">Fortune 500 thinking, priced for small business. Understand your customers, plan what to do, then grow. Start with whichever step you need. Every engagement begins with a free call and a written quote.</p>
+        <p class="lede">Fortune 500 thinking, priced for small business. Every price below is a starting point, and every job begins with a free call and a written quote.</p>
       </div>
     </div>
-    <PackageList />
+    <PriceCards heading="Packages. Save when you stay." />
+    <AlaCarte />
     <div class="band" style="padding-top:24px">
       <div class="wrap stack" style="gap:20px">
         <h2 class="pr-all">Full price list</h2>
+        <p class="lede" style="margin:0">Every service we offer, with starting prices.</p>
         <div id="pricing-list" class="pr-list"><Fragment set:html={content['pricing-list']} /></div>
         <ul class="pr-notes">
           <li>Don’t see what you need? Just ask. These are our most common requests, not a complete list.</li>
@@ -41,6 +45,7 @@ import PackageList from '../components/PackageList.astro';
         <div class="steps-cta"><a class="btn btn-primary" href="/contact/" data-go="contact">Let’s Talk Today</a><span>Not sure what you need? A free 20-minute call will point you in the right direction.</span></div>
       </div>
     </div>
+    <Faq tint />
   </section>
 <Fragment slot="end">
 <script is:inline id="gfg-care-js">
