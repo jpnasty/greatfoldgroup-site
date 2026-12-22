@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import { content } from '../lib/content.mjs';
 import PriceCards from '../components/PriceCards.astro';
 import Faq from '../components/Faq.astro';
+import { PACKAGES } from '../lib/packages.mjs';
+const STRIP = { content: ['Photos + video', '/shoot'], social: ['Social media', '/mo'], website: ['Websites', ' + $150/mo'], ads: ['Ads', '/mo + ad spend'] };
 ---
 <Base page="home">
 <Fragment slot="meta">
@@ -33,9 +35,22 @@ main section.view#home { padding-block: 0; }
 .sf-hero p { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); max-width: 34ch; margin: 22px 0 32px; color: #E3ECE7; }
 .sf-hero .acts { display: flex; gap: 12px; flex-wrap: wrap; }
 .sf-strip { background: var(--accent); color: var(--accent-ink); }
-.sf-strip .wrap { display: flex; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding-block: 20px; font-weight: 600; }
-.sf-strip span { display: flex; align-items: center; gap: 10px; }
-.sf-strip span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-mid); }
+.sf-strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 0; }
+.sf-strip a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 22px 24px; color: inherit; text-decoration: none; border-left: 1px solid rgba(255,255,255,.14); transition: background .2s; }
+.sf-strip a:first-child { border-left: 0; padding-left: 0; }
+.sf-strip a:hover { background: rgba(255,255,255,.07); }
+.sf-strip b { font-family: var(--f-display); font-size: 1.05rem; grid-column: 1; }
+.sf-strip span { grid-column: 1; opacity: .85; font-size: .92rem; }
+.sf-strip i { grid-column: 2; grid-row: 1 / span 2; font-style: normal; transition: transform .2s; }
+.sf-strip a:hover i { transform: translateX(4px); }
+@media (max-width: 860px) {
+  .sf-strip .wrap { grid-template-columns: 1fr 1fr; }
+  .sf-strip a { padding: 18px 14px; border-left: 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .sf-strip a:first-child { padding-left: 14px; }
+  .sf-strip a:nth-child(-n+2) { border-top: 0; }
+  .sf-strip a:nth-child(odd) { padding-left: 0; border-right: 1px solid rgba(255,255,255,.14); }
+  .sf-strip a:nth-child(even) { padding-left: 16px; }
+}
 .sf-h2 { font: 700 clamp(2rem, 1.4rem + 2.2vw, 3.1rem)/1.06 var(--f-display); letter-spacing: -0.025em; margin: 0; }
 .sf-lede { color: var(--ink-soft); font-size: 1.12rem; margin: 12px 0 0; max-width: 52ch; }
 .sf-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 3px solid var(--accent); margin-top: 40px; }
@@ -84,12 +99,11 @@ main section.view#home { padding-block: 0; }
       </div>
     </div>
 
-    <div class="sf-strip"><div class="wrap">
-      <span>Free 20-minute first call</span>
-      <span>Pay as you go or save with a plan</span>
-      <span>Your data stays yours</span>
-      <span>Based in Los Angeles</span>
-    </div></div>
+    <nav class="sf-strip" aria-label="Services and starting prices"><div class="wrap">
+      {PACKAGES.map((p) => (
+        <a href={`/pricing/${p.slug}/`}><b>{STRIP[p.slug][0]}</b><span>From {p.from}{STRIP[p.slug][1]}</span><i aria-hidden="true">→</i></a>
+      ))}
+    </div></nav>
 
     <div class="band">
       <div class="wrap">
