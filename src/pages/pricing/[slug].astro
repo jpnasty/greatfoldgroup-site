@@ -9,7 +9,7 @@ const others = PACKAGES.filter((o) => o.slug !== p.slug);
 const plan = p.once && p.monthly ? `${money(planPrice(p.once))} + ${money(planPrice(p.monthly))}/mo` : p.once ? `${money(planPrice(p.once))} a shoot, one a month` : `${money(planPrice(p.monthly))}/mo`;
 const contact = `/contact/?package=${encodeURIComponent(p.full)}`;
 ---
-<Base page="pricing" ctaHeadline={`Ready to talk about the ${p.full}?`} callBarBook={{ href: contact, label: 'Get a quote' }}>
+<Base page="pricing" ctaHeadline={`Ready to talk about the ${p.full}?`} callBarBook={{ href: contact, label: 'Contact us today' }}>
 <Fragment slot="meta">
 <title>{p.full}, from {p.from} | Great Fold Group</title>
 <meta name="description" content={`${p.line} Starts at ${p.from} ${p.unit}.`}>
